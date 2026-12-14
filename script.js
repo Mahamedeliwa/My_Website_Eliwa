@@ -212,7 +212,7 @@
     drawerEl.innerHTML=
       '<button class="drawer-close" type="button" aria-label="Close">✕</button>'+
       '<div class="drawer-logo">'+(d.img?'<img src="'+d.img+'" alt="">':(l==="ar"?"لوجو":"LOGO"))+'</div>'+
-      '<p class="drawer-kicker">'+d.k[l]+'</p><h3>'+d.t[l]+'</h3>'+
+      '<h3>'+d.t[l]+'</h3>'+
       '<p class="drawer-sub">'+d.s[l]+'</p><p class="body">'+d.b[l]+'</p>'+
       '<div class="drawer-gallery"><figure>'+(l==="ar"?"صورة":"PHOTO")+'</figure><figure>'+(l==="ar"?"صورة":"PHOTO")+'</figure></div>'+
       (d.note?'<p class="drawer-note">'+d.note[l]+'</p>':"");
