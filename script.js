@@ -1,31 +1,83 @@
 (function () {
   "use strict";
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var root = document.documentElement;
 
-  /* Nav state + scroll progress */
+  /* ---------- Theme + language ---------- */
+  var MSG = {
+    en: {
+      fill: "Please fill in your name, email and a short brief.",
+      preview: "Preview build — this form is not connected yet. Your brief was not sent.",
+      sending: "Sending…",
+      ok: "Brief received. We'll get back to you soon.",
+      err: "Something went wrong while sending. Please try again."
+    },
+    ar: {
+      fill: "من فضلك املأ الاسم والإيميل ونبذة قصيرة.",
+      preview: "نسخة معاينة — الفورم مش مربوط لسه، وطلبك ما اتبعتش.",
+      sending: "جاري الإرسال…",
+      ok: "وصلنا طلبك. هنرجعلك قريب.",
+      err: "حصلت مشكلة أثناء الإرسال. حاول تاني."
+    }
+  };
+  function lang() { return root.lang === "ar" ? "ar" : "en"; }
+
+  function applyLang(l) {
+    root.lang = l;
+    root.dir = l === "ar" ? "rtl" : "ltr";
+    document.querySelectorAll("[data-en]").forEach(function (el) {
+      var v = el.getAttribute(l === "ar" ? "data-ar" : "data-en");
+      if (v !== null) el.textContent = v;
+    });
+    document.querySelectorAll("[data-ph-en]").forEach(function (el) {
+      el.placeholder = el.getAttribute(l === "ar" ? "data-ph-ar" : "data-ph-en") || "";
+    });
+    var lt = document.getElementById("langToggle");
+    if (lt) lt.textContent = l === "ar" ? "EN" : "AR";
+    try { localStorage.setItem("meda-lang", l); } catch (e) {}
+  }
+  function applyTheme(t) {
+    root.dataset.theme = t;
+    try { localStorage.setItem("meda-theme", t); } catch (e) {}
+  }
+  applyLang(lang());
+
+  function stripParams(){try{var u=new URL(location.href);u.searchParams.delete("theme");u.searchParams.delete("lang");history.replaceState(null,"",u);}catch(e){}}
+  var langToggle = document.getElementById("langToggle");
+  if (langToggle) langToggle.addEventListener("click", function () {
+    stripParams(); applyLang(lang() === "ar" ? "en" : "ar");
+  });
+  var themeToggle = document.getElementById("themeToggle");
+  if (themeToggle) themeToggle.addEventListener("click", function () {
+    stripParams(); applyTheme(root.dataset.theme === "light" ? "dark" : "light");
+  });
+
+  /* ---------- Nav state + scroll progress ---------- */
   var nav = document.getElementById("nav");
   var progress = document.getElementById("progress");
   function onScroll() {
     var y = window.scrollY;
-    nav.classList.toggle("scrolled", y > 24);
+    if (nav) nav.classList.toggle("scrolled", y > 24);
     var h = document.documentElement.scrollHeight - window.innerHeight;
-    progress.style.width = (h > 0 ? (y / h) * 100 : 0) + "%";
+    if (progress) progress.style.width = (h > 0 ? (y / h) * 100 : 0) + "%";
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  /* Mobile menu */
+  /* ---------- Mobile menu ---------- */
   var burger = document.getElementById("burger");
-  var links = document.getElementById("navLinks");
-  burger.addEventListener("click", function () {
-    var open = links.classList.toggle("open");
-    burger.setAttribute("aria-expanded", open);
-  });
-  links.addEventListener("click", function (e) {
-    if (e.target.tagName === "A") links.classList.remove("open");
-  });
+  var actions = document.getElementById("navActions");
+  if (burger && actions) {
+    burger.addEventListener("click", function () {
+      var open = actions.classList.toggle("open");
+      burger.setAttribute("aria-expanded", open);
+    });
+    actions.addEventListener("click", function (e) {
+      if (e.target.tagName === "A") actions.classList.remove("open");
+    });
+  }
 
-  /* Scroll reveal */
+  /* ---------- Scroll reveal ---------- */
   var revealEls = document.querySelectorAll(".reveal");
   if (reduced || !("IntersectionObserver" in window)) {
     revealEls.forEach(function (el) { el.classList.add("in"); });
@@ -41,7 +93,7 @@
     revealEls.forEach(function (el) { io.observe(el); });
   }
 
-  /* Animated counters */
+  /* ---------- Animated counters ---------- */
   function animateCount(el) {
     var target = parseInt(el.getAttribute("data-count"), 10) || 0;
     if (reduced) { el.textContent = target; return; }
@@ -66,7 +118,7 @@
     counters.forEach(animateCount);
   }
 
-  /* Light parallax (hero visual + floating logo) */
+  /* ---------- Light parallax ---------- */
   if (!reduced) {
     var layers = document.querySelectorAll("[data-parallax]");
     var ticking = false;
@@ -83,73 +135,53 @@
     }, { passive: true });
   }
 
-  /* Accordion */
-  document.querySelectorAll(".acc-item").forEach(function (item) {
-    var head = item.querySelector(".acc-head");
-    var body = item.querySelector(".acc-body");
-    function sync() {
-      var open = item.classList.contains("open");
-      body.style.maxHeight = open ? body.scrollHeight + "px" : "0px";
-      head.setAttribute("aria-expanded", open);
-    }
-    head.addEventListener("click", function () {
-      var wasOpen = item.classList.contains("open");
-      document.querySelectorAll(".acc-item.open").forEach(function (other) {
-        other.classList.remove("open");
-        other.querySelector(".acc-body").style.maxHeight = "0px";
-        other.querySelector(".acc-head").setAttribute("aria-expanded", "false");
-      });
-      if (!wasOpen) item.classList.add("open");
-      sync();
-    });
-    sync();
-  });
-
-  /* Contact form — review mode until Supabase public config is filled.
-     When configured, inserts into the `leads` table via Supabase REST
-     using only the publishable/anon key (RLS must allow INSERT only). */
+  /* ---------- Contact form (Supabase leads, insert-only) ---------- */
   var form = document.getElementById("contactForm");
-  var note = document.getElementById("formNote");
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var data = Object.fromEntries(new FormData(form).entries());
-    if (!data.name || !data.email || !data.message) {
-      note.textContent = "Please fill in your name, email and a short brief.";
-      note.className = "form-note err";
-      return;
-    }
-    var cfg = window.MEDA_CONFIG || {};
-    if (!cfg.supabaseUrl || !cfg.supabaseAnonKey) {
-      note.textContent = "Preview build — this form is not connected yet. Your brief was not sent.";
+  if (form) {
+    var note = document.getElementById("formNote");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var m = MSG[lang()];
+      var data = Object.fromEntries(new FormData(form).entries());
+      if (!data.name || !data.email || !data.message) {
+        note.textContent = m.fill;
+        note.className = "form-note err";
+        return;
+      }
+      var cfg = window.MEDA_CONFIG || {};
+      if (!cfg.supabaseUrl || !cfg.supabaseAnonKey) {
+        note.textContent = m.preview;
+        note.className = "form-note";
+        return;
+      }
+      var btn = form.querySelector("button[type=submit]");
+      btn.disabled = true;
+      note.textContent = m.sending;
       note.className = "form-note";
-      return;
-    }
-    var btn = form.querySelector("button[type=submit]");
-    btn.disabled = true;
-    note.textContent = "Sending…";
-    note.className = "form-note";
-    fetch(cfg.supabaseUrl.replace(/\/$/, "") + "/rest/v1/" + (cfg.leadsTable || "leads"), {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "apikey": cfg.supabaseAnonKey,
-        "Authorization": "Bearer " + cfg.supabaseAnonKey,
-        "Prefer": "return=minimal"
-      },
-      body: JSON.stringify({
-        name: data.name, email: data.email, company: data.company || null,
-        interest: data.interest, message: data.message, source: "meda-website-v1"
-      })
-    }).then(function (res) {
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      note.textContent = "Brief received. We'll get back to you soon.";
-      note.className = "form-note ok";
-      form.reset();
-    }).catch(function () {
-      note.textContent = "Something went wrong while sending. Please try again.";
-      note.className = "form-note err";
-    }).finally(function () { btn.disabled = false; });
-  });
+      fetch(cfg.supabaseUrl.replace(/\/$/, "") + "/rest/v1/" + (cfg.leadsTable || "leads"), {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": cfg.supabaseAnonKey,
+          "Authorization": "Bearer " + cfg.supabaseAnonKey,
+          "Prefer": "return=minimal"
+        },
+        body: JSON.stringify({
+          name: data.name, email: data.email, company: data.company || null,
+          interest: data.interest, message: data.message, source: "meda-website-v2"
+        })
+      }).then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        note.textContent = MSG[lang()].ok;
+        note.className = "form-note ok";
+        form.reset();
+      }).catch(function () {
+        note.textContent = MSG[lang()].err;
+        note.className = "form-note err";
+      }).finally(function () { btn.disabled = false; });
+    });
+  }
 
-  document.getElementById("year").textContent = new Date().getFullYear();
+  var year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
 })();

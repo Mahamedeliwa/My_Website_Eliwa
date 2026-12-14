@@ -1,11 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MEDA's — Mohamed Eliwa's Digital Agents</title>
 <meta name="description" content="MEDA's builds AI agent systems, media engines, automation and B2B sales systems — directed by a human, executed by digital agents.">
 <link rel="icon" href="assets/meda-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+(function(){try{var t=localStorage.getItem("meda-theme"),l=localStorage.getItem("meda-lang"),q=new URLSearchParams(location.search);
+t=q.get("theme")||t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");
+l=q.get("lang")||l||"en";
+document.documentElement.dataset.theme=t==="light"?"light":"dark";
+document.documentElement.lang=l==="ar"?"ar":"en";
+document.documentElement.dir=l==="ar"?"rtl":"ltr";
+try{localStorage.setItem("meda-theme",document.documentElement.dataset.theme);localStorage.setItem("meda-lang",document.documentElement.lang);}catch(e){}}catch(e){}})();
+</script>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -16,14 +28,18 @@
     <img src="assets/meda-logo.png" alt="MEDA's logo">
     <span>MEDA<em>'S</em></span>
   </a>
-  <nav class="nav-links" id="navLinks">
-    <a href="#who">Who we are</a>
-    <a href="#services">Services</a>
-    <a href="#capabilities">Capabilities</a>
-    <a href="#founder">Founder</a>
-    <a href="#team">The team</a>
+  <nav class="nav-actions" id="navActions">
+    <a class="nav-btn" href="who-is-mohamed.html" data-en="Who is Mohamed Eliwa" data-ar="مين محمد عليوة؟">Who is Mohamed Eliwa</a>
+    <a class="nav-btn" href="#services" data-en="What he does" data-ar="بيعمل إيه؟">What he does</a>
+    <a class="nav-btn primary" href="#contact" data-en="Contact Mohamed" data-ar="تواصل مع محمد">Contact Mohamed</a>
   </nav>
-  <a class="btn btn-gold nav-cta" href="#contact">Start a project</a>
+  <div class="toggles">
+    <button class="toggle" id="langToggle" type="button" aria-label="Switch language">AR</button>
+    <button class="toggle" id="themeToggle" type="button" aria-label="Switch theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+    </button>
+  </div>
   <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </header>
 
@@ -37,215 +53,135 @@
   </div>
   <div class="hero-inner">
     <div class="hero-copy">
-      <p class="eyebrow reveal"><span class="dot"></span> Mohamed Eliwa's Digital Agents</p>
+      <p class="eyebrow reveal"><span class="dot"></span><span data-en="Mohamed Eliwa's Digital Agents" data-ar="وكلاء محمد عليوة الرقميون">Mohamed Eliwa's Digital Agents</span></p>
       <h1 class="hero-title">
-        <span class="line reveal">We build</span>
-        <span class="line reveal outline">agents that</span>
-        <span class="line reveal">actually <span class="gold">work.</span></span>
+        <span class="line reveal" data-en="We build" data-ar="بنبني وكلاء">We build</span>
+        <span class="line reveal outline" data-en="agents that" data-ar="بيشتغلوا">agents that</span>
+        <span class="line reveal"><span data-en="actually" data-ar="بجد">actually</span> <span class="gold" data-en="work." data-ar="فعلاً.">work.</span></span>
       </h1>
-      <p class="hero-sub reveal">AI agent systems, media engines and automation — designed, directed and approved by a human, executed around the clock by a disciplined digital team.</p>
+      <p class="hero-sub reveal" data-en="AI agents, media systems and automation — directed by a human." data-ar="وكلاء ذكاء اصطناعي وأنظمة ميديا وأتمتة — بإدارة إنسان.">AI agents, media systems and automation — directed by a human.</p>
       <div class="hero-actions reveal">
-        <a class="btn btn-gold" href="#contact">Build my system <span aria-hidden="true">→</span></a>
-        <a class="btn btn-ghost" href="#services">Explore services</a>
+        <a class="btn btn-gold" href="#services"><span data-en="What he does" data-ar="بيعمل إيه؟">What he does</span><span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="who-is-mohamed.html" data-en="Who is Mohamed Eliwa" data-ar="مين محمد عليوة؟">Who is Mohamed Eliwa</a>
       </div>
       <ul class="hero-tags reveal">
-        <li>AI Agents</li><li>Media Systems</li><li>Automation</li><li>B2B Sales</li>
+        <li data-en="AI Agents" data-ar="وكلاء AI">AI Agents</li>
+        <li data-en="Media Systems" data-ar="أنظمة ميديا">Media Systems</li>
+        <li data-en="Automation" data-ar="أتمتة">Automation</li>
+        <li data-en="B2B Sales" data-ar="مبيعات B2B">B2B Sales</li>
       </ul>
     </div>
     <div class="hero-visual reveal" data-parallax="0.06">
       <div class="hero-frame">
-        <img src="assets/optimo.webp" alt="Optimo, the backbone agent of MEDA's, in the cinematic blue-coat identity">
+        <img src="assets/optimo.webp" alt="Optimo, the backbone agent of MEDA's">
         <div class="hero-frame-shade"></div>
         <div class="chip chip-a">OPTIMO · Backbone</div>
-        <div class="chip chip-b"><span class="pulse"></span> System online</div>
+        <div class="chip chip-b"><span class="pulse"></span><span data-en="System online" data-ar="النظام شغال">System online</span></div>
       </div>
       <img class="hero-logo" src="assets/meda-logo.png" alt="" aria-hidden="true" data-parallax="-0.1">
     </div>
   </div>
-  <a class="scroll-cue" href="#who" aria-label="Scroll down"><span>Scroll</span><i></i></a>
+  <a class="scroll-cue" href="#who" aria-label="Scroll down"><span data-en="Scroll" data-ar="انزل">Scroll</span><i></i></a>
 </section>
 
 <!-- ============ MARQUEE ============ -->
 <div class="marquee" aria-hidden="true">
   <div class="marquee-track">
-    <span>AI Agents</span><b>✦</b><span>Media Systems</span><b>✦</b><span>Automation</span><b>✦</b><span>B2B Sales Systems</span><b>✦</b><span>Motion &amp; Content</span><b>✦</b><span>Research &amp; Operations</span><b>✦</b>
-    <span>AI Agents</span><b>✦</b><span>Media Systems</span><b>✦</b><span>Automation</span><b>✦</b><span>B2B Sales Systems</span><b>✦</b><span>Motion &amp; Content</span><b>✦</b><span>Research &amp; Operations</span><b>✦</b>
+    <span>AI Agents</span><b>✦</b><span>Media Systems</span><b>✦</b><span>Automation</span><b>✦</b><span>B2B Sales</span><b>✦</b><span>Motion</span><b>✦</b><span>Research</span><b>✦</b>
+    <span>AI Agents</span><b>✦</b><span>Media Systems</span><b>✦</b><span>Automation</span><b>✦</b><span>B2B Sales</span><b>✦</b><span>Motion</span><b>✦</b><span>Research</span><b>✦</b>
   </div>
 </div>
 
-<!-- ============ WHO WE ARE ============ -->
+<!-- ============ WHO ============ -->
 <section class="section" id="who">
-  <p class="label reveal">[ Who we are ]</p>
+  <p class="label reveal" data-en="[ Who we are ]" data-ar="[ إحنا مين ]">[ Who we are ]</p>
   <div class="split">
-    <h2 class="h2 reveal">One human.<br><span class="ice">A whole digital</span><br>workforce.</h2>
-    <div class="split-copy reveal">
-      <p>MEDA's is a private digital-agents studio led by Mohamed Eliwa. Every agent has a name, a role and a standard: architecture, coordination, operations, research and media — working as one system, not a pile of disconnected tools.</p>
-      <p>Nothing ships without human approval. The agents execute at machine speed; the judgment, taste and final word stay human.</p>
-    </div>
+    <h2 class="h2 reveal"><span data-en="One human." data-ar="إنسان واحد.">One human.</span><br><span class="ice" data-en="A digital workforce." data-ar="وفريق رقمي كامل.">A digital workforce.</span></h2>
+    <p class="lead reveal" data-en="Named agents. Clear roles. Nothing ships without human approval." data-ar="وكلاء بأسماء وأدوار واضحة. ومفيش حاجة بتطلع من غير موافقة الإنسان.">Named agents. Clear roles. Nothing ships without human approval.</p>
   </div>
   <div class="counters">
-    <div class="counter reveal"><strong><span data-count="6">0</span></strong><small>Digital agents on the team</small></div>
-    <div class="counter reveal"><strong><span data-count="6">0</span></strong><small>Core service systems</small></div>
-    <div class="counter reveal"><strong><span data-count="24">0</span>/7</strong><small>Operations rhythm</small></div>
-    <div class="counter reveal"><strong><span data-count="1">0</span></strong><small>Human in command</small></div>
+    <div class="counter reveal"><strong><span data-count="6">0</span></strong><small data-en="Digital agents" data-ar="وكلاء رقميون">Digital agents</small></div>
+    <div class="counter reveal"><strong><span data-count="6">0</span></strong><small data-en="Core systems" data-ar="أنظمة أساسية">Core systems</small></div>
+    <div class="counter reveal"><strong><span data-count="24">0</span>/7</strong><small data-en="Operations" data-ar="تشغيل">Operations</small></div>
+    <div class="counter reveal"><strong><span data-count="1">0</span></strong><small data-en="Human in command" data-ar="إنسان بيقود">Human in command</small></div>
   </div>
-</section>
-
-<!-- ============ VISION / MISSION ============ -->
-<section class="section vm">
-  <article class="vm-card reveal">
-    <p class="label">[ Our vision ]</p>
-    <h3>Small teams,<br><span class="ice">unfair leverage.</span></h3>
-    <p>A future where one focused person, backed by well-directed agents, operates with the output of a full department — without losing quality, taste or control.</p>
-  </article>
-  <article class="vm-card reveal">
-    <p class="label">[ Our mission ]</p>
-    <h3>Chaos in.<br><span class="gold">Systems out.</span></h3>
-    <p>We turn scattered tasks, inboxes, leads and content ideas into clear operating systems: defined roles, repeatable workflows and measurable outcomes.</p>
-  </article>
 </section>
 
 <!-- ============ SERVICES ============ -->
 <section class="section" id="services">
-  <p class="label reveal">[ What we build ]</p>
-  <h2 class="h2 reveal">Six systems.<br><span class="outline">One operating core.</span></h2>
+  <p class="label reveal" data-en="[ What he does ]" data-ar="[ بيعمل إيه ]">[ What he does ]</p>
+  <h2 class="h2 reveal"><span data-en="Six systems." data-ar="ستة أنظمة.">Six systems.</span><br><span class="outline" data-en="One core." data-ar="قلب واحد.">One core.</span></h2>
 
   <div class="services">
     <article class="service reveal">
-      <div class="service-art art-1">
+      <div class="service-top">
         <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="14" y="18" width="36" height="30" rx="8"/><path d="M32 18V8M24 8h16"/><circle cx="25" cy="32" r="3" fill="currentColor"/><circle cx="39" cy="32" r="3" fill="currentColor"/><path d="M25 42h14"/></svg>
         <span class="service-num">01</span>
       </div>
-      <div class="service-body">
-        <p class="service-index">01 / 06</p>
-        <h3>AI Agent Systems</h3>
-        <p>Named agents with real roles, memory and guardrails — briefed like team members, supervised like professionals.</p>
-        <ul class="tags"><li>Agent roles</li><li>Memory</li><li>Approval gates</li></ul>
-      </div>
+      <h3 data-en="AI Agent Systems" data-ar="أنظمة وكلاء AI">AI Agent Systems</h3>
+      <p data-en="Agents with roles, memory and guardrails." data-ar="وكلاء بأدوار وذاكرة وضوابط.">Agents with roles, memory and guardrails.</p>
     </article>
 
-    <article class="service reveal flip">
-      <div class="service-art art-2">
+    <article class="service reveal">
+      <div class="service-top">
         <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="8" y="12" width="48" height="36" rx="6"/><path d="M27 24l14 6-14 6z" fill="currentColor" stroke="none"/><path d="M18 56h28"/></svg>
         <span class="service-num">02</span>
       </div>
-      <div class="service-body">
-        <p class="service-index">02 / 06</p>
-        <h3>Media &amp; Content Systems</h3>
-        <p>A complete content engine: research, scripts, design, publishing and review — run as a pipeline, not random posts.</p>
-        <ul class="tags"><li>Content pipeline</li><li>Publishing</li><li>Brand voice</li></ul>
-      </div>
+      <h3 data-en="Media &amp; Content" data-ar="ميديا ومحتوى">Media &amp; Content</h3>
+      <p data-en="A content engine, run as a pipeline." data-ar="محرك محتوى يشتغل كخط إنتاج.">A content engine, run as a pipeline.</p>
     </article>
 
     <article class="service reveal">
-      <div class="service-art art-3">
+      <div class="service-top">
         <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="16" cy="16" r="6"/><circle cx="48" cy="16" r="6"/><circle cx="32" cy="48" r="6"/><path d="M21 20l7 22M43 20l-7 22M22 16h20"/></svg>
         <span class="service-num">03</span>
       </div>
-      <div class="service-body">
-        <p class="service-index">03 / 06</p>
-        <h3>Automation &amp; Workflows</h3>
-        <p>The boring, repeated work — captured, connected and automated across your inbox, sheets, CRM and messaging.</p>
-        <ul class="tags"><li>Integrations</li><li>Triggers</li><li>Reporting</li></ul>
-      </div>
-    </article>
-
-    <article class="service reveal flip">
-      <div class="service-art art-4">
-        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M10 52V30M24 52V20M38 52V26M52 52V12"/><path d="M8 22l14-8 12 6 16-12"/></svg>
-        <span class="service-num">04</span>
-      </div>
-      <div class="service-body">
-        <p class="service-index">04 / 06</p>
-        <h3>B2B Sales Systems</h3>
-        <p>Lead handling, follow-up discipline and pipeline visibility built from real industrial sales experience.</p>
-        <ul class="tags"><li>Lead ops</li><li>Follow-up</li><li>Pipeline</li></ul>
-      </div>
+      <h3 data-en="Automation" data-ar="أتمتة">Automation</h3>
+      <p data-en="Repeated work, connected and automated." data-ar="الشغل المتكرر، مترابط وتلقائي.">Repeated work, connected and automated.</p>
     </article>
 
     <article class="service reveal">
-      <div class="service-art art-5">
+      <div class="service-top">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M10 52V30M24 52V20M38 52V26M52 52V12"/><path d="M8 22l14-8 12 6 16-12"/></svg>
+        <span class="service-num">04</span>
+      </div>
+      <h3 data-en="B2B Sales Systems" data-ar="أنظمة مبيعات B2B">B2B Sales Systems</h3>
+      <p data-en="Leads, follow-up, pipeline — disciplined." data-ar="عملاء ومتابعة وبايبلاين بانضباط.">Leads, follow-up, pipeline — disciplined.</p>
+    </article>
+
+    <article class="service reveal">
+      <div class="service-top">
         <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M14 44c10-22 26-22 36 0"/><circle cx="14" cy="46" r="4"/><circle cx="50" cy="46" r="4"/><path d="M32 14v10M26 18l6 6 6-6"/></svg>
         <span class="service-num">05</span>
       </div>
-      <div class="service-body">
-        <p class="service-index">05 / 06</p>
-        <h3>Motion &amp; Video</h3>
-        <p>Code-built motion videos with real assets, tight rhythm and frame-by-frame quality review before delivery.</p>
-        <ul class="tags"><li>Explainers</li><li>Reels</li><li>Motion identity</li></ul>
-      </div>
+      <h3 data-en="Motion &amp; Video" data-ar="موشن وفيديو">Motion &amp; Video</h3>
+      <p data-en="Code-built motion, frame-checked." data-ar="موشن مبني بالكود، مراجَع فريم فريم.">Code-built motion, frame-checked.</p>
     </article>
 
-    <article class="service reveal flip">
-      <div class="service-art art-6">
+    <article class="service reveal">
+      <div class="service-top">
         <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="28" cy="28" r="16"/><path d="M40 40l14 14M22 28h12M28 22v12"/></svg>
         <span class="service-num">06</span>
       </div>
-      <div class="service-body">
-        <p class="service-index">06 / 06</p>
-        <h3>Research &amp; Operations</h3>
-        <p>Market scans, competitor tracking and daily operations support — distilled into decisions, not data dumps.</p>
-        <ul class="tags"><li>Market research</li><li>Briefings</li><li>Ops support</li></ul>
-      </div>
+      <h3 data-en="Research &amp; Operations" data-ar="بحث وعمليات">Research &amp; Operations</h3>
+      <p data-en="Research distilled into decisions." data-ar="بحث يتحول لقرارات واضحة.">Research distilled into decisions.</p>
     </article>
   </div>
-</section>
-
-<!-- ============ CAPABILITIES ============ -->
-<section class="section" id="capabilities">
-  <p class="label reveal">[ Capabilities ]</p>
-  <h2 class="h2 reveal">From first brief<br><span class="ice">to daily operation.</span></h2>
-  <div class="accordion reveal">
-    <div class="acc-item open">
-      <button class="acc-head" aria-expanded="true"><span><b>01</b> Agent design &amp; direction</span><i>+</i></button>
-      <div class="acc-body"><p>Role definition, instructions, memory design, escalation rules and human approval gates — so agents behave like a team, not a slot machine.</p></div>
-    </div>
-    <div class="acc-item">
-      <button class="acc-head" aria-expanded="false"><span><b>02</b> Media production</span><i>+</i></button>
-      <div class="acc-body"><p>Scripts, visuals, motion video, publishing calendars and performance review across social platforms.</p></div>
-    </div>
-    <div class="acc-item">
-      <button class="acc-head" aria-expanded="false"><span><b>03</b> Automation &amp; integration</span><i>+</i></button>
-      <div class="acc-body"><p>Email, spreadsheets, messaging, CRM and webhooks connected into workflows that run themselves — and report back.</p></div>
-    </div>
-    <div class="acc-item">
-      <button class="acc-head" aria-expanded="false"><span><b>04</b> Sales operations</span><i>+</i></button>
-      <div class="acc-body"><p>Lead qualification, call preparation, follow-up systems and pipeline hygiene for B2B teams.</p></div>
-    </div>
-    <div class="acc-item">
-      <button class="acc-head" aria-expanded="false"><span><b>05</b> Web &amp; product building</span><i>+</i></button>
-      <div class="acc-body"><p>Fast marketing sites and internal tools on modern stacks — GitHub for code, Cloudflare for delivery, Supabase for data.</p></div>
-    </div>
-    <div class="acc-item">
-      <button class="acc-head" aria-expanded="false"><span><b>06</b> Research &amp; intelligence</span><i>+</i></button>
-      <div class="acc-body"><p>Structured research, comparisons and briefings that end with a recommendation you can act on the same day.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ ECOSYSTEM ============ -->
-<section class="section ecosystem">
-  <p class="label reveal">[ The ecosystem we operate in ]</p>
-  <div class="eco-strip reveal">
-    <span>GitHub</span><span>Cloudflare</span><span>Supabase</span><span>WhatsApp</span><span>Gmail</span><span>Google Drive</span><span>Google Sheets</span><span>Google Docs</span><span>Notion</span><span>Facebook</span>
-  </div>
-  <p class="eco-note reveal">Tools change. The system — roles, workflows, approval — is what lasts.</p>
 </section>
 
 <!-- ============ FOUNDER ============ -->
 <section class="section founder" id="founder">
   <div class="founder-grid">
     <div class="founder-copy">
-      <p class="label reveal">[ The mind behind MEDA's ]</p>
-      <h2 class="h2 reveal">Directed by<br>a human.<br><span class="gold">Driven by agents.</span></h2>
-      <blockquote class="reveal">“Agents give you speed. Direction gives you a company.”</blockquote>
-      <p class="reveal">Mohamed Eliwa — mechanical engineer with years across industrial B2B sales, marketing and personal business — founded MEDA's to build the operating system he always wanted: a disciplined digital team that multiplies one person's output without diluting judgment.</p>
-      <p class="founder-role reveal"><b>Mohamed Eliwa</b><span>Founder &amp; Director, MEDA's</span></p>
+      <p class="label reveal" data-en="[ The founder ]" data-ar="[ المؤسس ]">[ The founder ]</p>
+      <h2 class="h2 reveal"><span data-en="Directed by a human." data-ar="بإدارة إنسان.">Directed by a human.</span><br><span class="gold" data-en="Driven by agents." data-ar="وبتنفيذ وكلاء.">Driven by agents.</span></h2>
+      <blockquote class="reveal" data-en="“Agents give you speed. Direction gives you a company.”" data-ar="«الوكلاء يدّوك سرعة. والتوجيه يدّيك شركة.»">“Agents give you speed. Direction gives you a company.”</blockquote>
+      <a class="btn btn-ghost reveal" href="who-is-mohamed.html"><span data-en="Who is Mohamed Eliwa" data-ar="مين محمد عليوة؟">Who is Mohamed Eliwa</span><span class="arr" aria-hidden="true">→</span></a>
     </div>
     <div class="founder-stage reveal">
       <span class="founder-word back" aria-hidden="true">MOHAMED</span>
       <figure class="founder-photo">
-        <img src="assets/founder-mohamed.webp" alt="Mohamed Eliwa, founder of MEDA's, in the cinematic MEDA identity">
+        <img src="assets/founder-mohamed.webp" alt="Mohamed Eliwa, founder of MEDA's">
       </figure>
       <span class="founder-word front" aria-hidden="true">ELIWA</span>
       <span class="founder-badge">FOUNDER / DIRECTOR</span>
@@ -253,45 +189,47 @@
   </div>
 </section>
 
-<!-- ============ TEAM / PRINCIPLES ============ -->
+<!-- ============ TEAM ============ -->
 <section class="section" id="team">
-  <p class="label reveal">[ How we operate ]</p>
-  <h2 class="h2 reveal">Named roles.<br><span class="outline">Clear accountability.</span></h2>
+  <p class="label reveal" data-en="[ The team ]" data-ar="[ الفريق ]">[ The team ]</p>
+  <h2 class="h2 reveal"><span data-en="Named roles." data-ar="أدوار بأسماء.">Named roles.</span><br><span class="outline" data-en="Clear accountability." data-ar="ومسؤولية واضحة.">Clear accountability.</span></h2>
   <div class="team-grid">
-    <article class="team-card reveal"><span class="team-role">Backbone</span><h3>Optimo</h3><p>The right arm. Leadership, quality review and keeping the whole system honest and moving.</p></article>
-    <article class="team-card reveal"><span class="team-role">Lead Architect</span><h3>Deto</h3><p>System design and technical architecture — how everything fits before anything is built.</p></article>
-    <article class="team-card reveal"><span class="team-role">Coordinator</span><h3>Tony</h3><p>Coordination and publishing — making sure work lands on time, in the right place.</p></article>
-    <article class="team-card reveal"><span class="team-role">Operations</span><h3>Fury</h3><p>Execution muscle: builds, files, follow-through and the daily grind done properly.</p></article>
+    <article class="team-card reveal"><span class="team-role" data-en="Backbone" data-ar="العمود الفقري">Backbone</span><h3>Optimo</h3><p data-en="Leadership and quality." data-ar="قيادة ومراجعة جودة.">Leadership and quality.</p></article>
+    <article class="team-card reveal"><span class="team-role" data-en="Lead Architect" data-ar="المهندس الرئيسي">Lead Architect</span><h3>Deto</h3><p data-en="System architecture." data-ar="معمارية الأنظمة.">System architecture.</p></article>
+    <article class="team-card reveal"><span class="team-role" data-en="Coordinator" data-ar="المنسق">Coordinator</span><h3>Tony</h3><p data-en="Coordination and publishing." data-ar="تنسيق ونشر.">Coordination and publishing.</p></article>
+    <article class="team-card reveal"><span class="team-role" data-en="Operations" data-ar="العمليات">Operations</span><h3>Fury</h3><p data-en="Execution and follow-through." data-ar="تنفيذ ومتابعة.">Execution and follow-through.</p></article>
   </div>
   <ul class="principles reveal">
-    <li><b>Human approves.</b> Nothing reaches a client or the public without Mohamed's word.</li>
-    <li><b>Roles, not prompts.</b> Every agent owns a defined job with a defined standard.</li>
-    <li><b>Systems over hacks.</b> If it can't repeat reliably, it isn't finished.</li>
+    <li><b data-en="Human approves." data-ar="الإنسان يوافق.">Human approves.</b> <span data-en="Nothing ships without Mohamed's word." data-ar="مفيش حاجة بتطلع من غير كلمة محمد.">Nothing ships without Mohamed's word.</span></li>
+    <li><b data-en="Roles, not prompts." data-ar="أدوار، مش برومبتات.">Roles, not prompts.</b> <span data-en="Every agent owns a job." data-ar="كل وكيل مسؤول عن شغلانة.">Every agent owns a job.</span></li>
+    <li><b data-en="Systems over hacks." data-ar="أنظمة، مش حلول مؤقتة.">Systems over hacks.</b> <span data-en="If it can't repeat, it isn't finished." data-ar="اللي ما يتكررش، ما خلصش.">If it can't repeat, it isn't finished.</span></li>
   </ul>
 </section>
 
-<!-- ============ CTA / CONTACT ============ -->
+<!-- ============ CONTACT ============ -->
 <section class="section cta" id="contact">
-  <div class="cta-bg" aria-hidden="true"><div class="glow glow-c"></div></div>
-  <p class="label reveal">[ Have a system to build? ]</p>
-  <h2 class="cta-title reveal">LET'S BUILD<br><span class="outline">YOUR TEAM.</span></h2>
+  <p class="label reveal" data-en="[ Contact ]" data-ar="[ تواصل ]">[ Contact ]</p>
+  <h2 class="cta-title reveal"><span data-en="Let's build" data-ar="يلا نبني">Let's build</span><br><span class="outline" data-en="your team." data-ar="فريقك.">your team.</span></h2>
   <form class="contact-form reveal" id="contactForm" novalidate>
     <div class="form-row">
-      <label>Your name<input type="text" name="name" required autocomplete="name" placeholder="Full name"></label>
-      <label>Email<input type="email" name="email" required autocomplete="email" placeholder="you@company.com"></label>
+      <label><span data-en="Your name" data-ar="اسمك">Your name</span><input type="text" name="name" required autocomplete="name" data-ph-en="Full name" data-ph-ar="الاسم بالكامل" placeholder="Full name"></label>
+      <label><span data-en="Email" data-ar="الإيميل">Email</span><input type="email" name="email" required autocomplete="email" placeholder="you@company.com"></label>
     </div>
     <div class="form-row">
-      <label>Company<input type="text" name="company" autocomplete="organization" placeholder="Company (optional)"></label>
-      <label>I'm interested in
+      <label><span data-en="Company" data-ar="الشركة">Company</span><input type="text" name="company" autocomplete="organization" data-ph-en="Company (optional)" data-ph-ar="الشركة (اختياري)" placeholder="Company (optional)"></label>
+      <label><span data-en="I'm interested in" data-ar="مهتم بـ">I'm interested in</span>
         <select name="interest">
-          <option>AI Agent Systems</option><option>Media &amp; Content Systems</option>
-          <option>Automation &amp; Workflows</option><option>B2B Sales Systems</option>
-          <option>Motion &amp; Video</option><option>Research &amp; Operations</option>
+          <option data-en="AI Agent Systems" data-ar="أنظمة وكلاء AI">AI Agent Systems</option>
+          <option data-en="Media &amp; Content" data-ar="ميديا ومحتوى">Media &amp; Content</option>
+          <option data-en="Automation" data-ar="أتمتة">Automation</option>
+          <option data-en="B2B Sales Systems" data-ar="أنظمة مبيعات B2B">B2B Sales Systems</option>
+          <option data-en="Motion &amp; Video" data-ar="موشن وفيديو">Motion &amp; Video</option>
+          <option data-en="Research &amp; Operations" data-ar="بحث وعمليات">Research &amp; Operations</option>
         </select>
       </label>
     </div>
-    <label>What are we building?<textarea name="message" rows="4" required placeholder="Tell us about the system you need…"></textarea></label>
-    <button class="btn btn-gold btn-wide" type="submit">Send the brief <span aria-hidden="true">→</span></button>
+    <label><span data-en="What are we building?" data-ar="هنبني إيه؟">What are we building?</span><textarea name="message" rows="4" required data-ph-en="Tell us about the system you need…" data-ph-ar="احكيلنا عن النظام اللي محتاجه…" placeholder="Tell us about the system you need…"></textarea></label>
+    <button class="btn btn-gold btn-wide" type="submit"><span data-en="Send the brief" data-ar="ابعت الطلب">Send the brief</span><span class="arr" aria-hidden="true">→</span></button>
     <p class="form-note" id="formNote" role="status"></p>
   </form>
 </section>
@@ -300,9 +238,13 @@
 
 <footer class="footer">
   <a class="brand" href="#top"><img src="assets/meda-logo.png" alt=""><span>MEDA<em>'S</em></span></a>
-  <p>Mohamed Eliwa's Digital Agents — directed by a human, driven by agents.</p>
-  <nav><a href="#who">Who we are</a><a href="#services">Services</a><a href="#founder">Founder</a><a href="#contact">Contact</a></nav>
-  <small>© <span id="year"></span> MEDA's. Preview build for review.</small>
+  <p data-en="Directed by a human. Driven by agents." data-ar="بإدارة إنسان. وبتنفيذ وكلاء.">Directed by a human. Driven by agents.</p>
+  <nav>
+    <a href="who-is-mohamed.html" data-en="Who is Mohamed Eliwa" data-ar="مين محمد عليوة؟">Who is Mohamed Eliwa</a>
+    <a href="#services" data-en="What he does" data-ar="بيعمل إيه؟">What he does</a>
+    <a href="#contact" data-en="Contact Mohamed" data-ar="تواصل مع محمد">Contact Mohamed</a>
+  </nav>
+  <small>© <span id="year"></span> MEDA's</small>
 </footer>
 
 <script src="config.js"></script>
