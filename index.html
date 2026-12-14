@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MEDA's — Mohamed Eliwa's Digital Agents</title>
+<title>Mohamed Eliwa — MEDA's</title>
 <meta name="description" content="MEDA's builds AI agent systems, media engines, automation and B2B sales systems — directed by a human, executed by digital agents.">
 <link rel="icon" href="assets/meda-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script>
 (function(){try{var t=localStorage.getItem("meda-theme"),l=localStorage.getItem("meda-lang"),q=new URLSearchParams(location.search);
 t=q.get("theme")||t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");
@@ -30,7 +30,7 @@ try{localStorage.setItem("meda-theme",document.documentElement.dataset.theme);lo
   </a>
   <nav class="nav-actions" id="navActions">
     <a class="nav-btn" href="who-is-mohamed.html" data-en="Who is Mohamed Eliwa" data-ar="مين محمد عليوة؟">Who is Mohamed Eliwa</a>
-    <a class="nav-btn" href="#services" data-en="What he does" data-ar="بيعمل إيه؟">What he does</a>
+    <a class="nav-btn" href="#does" data-en="What he does" data-ar="بيعمل إيه؟">What he does</a>
     <a class="nav-btn primary" href="#contact" data-en="Contact Mohamed" data-ar="تواصل مع محمد">Contact Mohamed</a>
   </nav>
   <div class="toggles">
@@ -44,71 +44,38 @@ try{localStorage.setItem("meda-theme",document.documentElement.dataset.theme);lo
 </header>
 
 <main id="top">
-
-<!-- ============ HERO ============ -->
-<section class="hero">
-  <div class="hero-bg" aria-hidden="true">
-    <div class="glow glow-a"></div><div class="glow glow-b"></div>
-    <div class="grid-lines"></div>
-  </div>
-  <div class="hero-inner">
-    <div class="hero-copy">
-      <p class="eyebrow reveal"><span class="dot"></span><span data-en="Mohamed Eliwa's Digital Agents" data-ar="وكلاء محمد عليوة الرقميون">Mohamed Eliwa's Digital Agents</span></p>
-      <h1 class="hero-title">
-        <span class="line reveal" data-en="We build" data-ar="بنبني وكلاء">We build</span>
-        <span class="line reveal outline" data-en="agents that" data-ar="بيشتغلوا">agents that</span>
-        <span class="line reveal"><span data-en="actually" data-ar="بجد">actually</span> <span class="gold" data-en="work." data-ar="فعلاً.">work.</span></span>
-      </h1>
-      <p class="hero-sub reveal" data-en="AI agents, media systems and automation — directed by a human." data-ar="وكلاء ذكاء اصطناعي وأنظمة ميديا وأتمتة — بإدارة إنسان.">AI agents, media systems and automation — directed by a human.</p>
-      <div class="hero-actions reveal">
-        <a class="btn btn-gold" href="#services"><span data-en="What he does" data-ar="بيعمل إيه؟">What he does</span><span class="arr" aria-hidden="true">→</span></a>
-        <a class="btn btn-ghost" href="who-is-mohamed.html" data-en="Who is Mohamed Eliwa" data-ar="مين محمد عليوة؟">Who is Mohamed Eliwa</a>
-      </div>
-      <ul class="hero-tags reveal">
-        <li data-en="AI Agents" data-ar="وكلاء AI">AI Agents</li>
-        <li data-en="Media Systems" data-ar="أنظمة ميديا">Media Systems</li>
-        <li data-en="Automation" data-ar="أتمتة">Automation</li>
-        <li data-en="B2B Sales" data-ar="مبيعات B2B">B2B Sales</li>
-      </ul>
-    </div>
-    <div class="hero-visual reveal" data-parallax="0.06">
-      <div class="hero-frame">
+<section class="start-hero">
+  <div class="hero-bg" aria-hidden="true"><div class="glow glow-a"></div><div class="glow glow-b"></div><div class="grid-lines"></div></div>
+  <div style="position:relative">
+    <p class="eyebrow reveal"><span class="dot"></span><span data-en="Mohamed Eliwa · Founder of MEDA's" data-ar="محمد عليوة · مؤسس MEDA's">Mohamed Eliwa · Founder of MEDA's</span></p>
+    <h1 class="start-title reveal"><span data-en="One human." data-ar="إنسان واحد.">One human.</span><br><span class="outline" data-en="Two doors." data-ar="وبابان.">Two doors.</span></h1>
+    <p class="hero-sub reveal" data-en="Pick a door: the man, or the work." data-ar="اختار باب: الرجل، أو الشغل.">Pick a door: the man, or the work.</p>
+    <div class="gates">
+      <a class="gate reveal" href="who-is-mohamed.html">
+        <img src="assets/founder-mohamed.webp" alt="Mohamed Eliwa">
+        <div class="gate-shade"></div>
+        <div class="gate-body">
+          <p class="gate-kicker" data-en="Door 01 · The man" data-ar="باب 01 · الرجل">Door 01 · The man</p>
+          <h2 data-en="Interactive CV" data-ar="السيرة التفاعلية">Interactive CV</h2>
+          <p data-en="Experience, journey and expertise — tap any station for the story." data-ar="الخبرة والرحلة والتخصص — اضغط أي محطة تعرف الحكاية.">Experience, journey and expertise — tap any station for the story.</p>
+          <span class="gate-enter"><span data-en="Enter" data-ar="ادخل">Enter</span><span class="arr" aria-hidden="true">→</span></span>
+        </div>
+      </a>
+      <a class="gate reveal" href="environment.html">
         <img src="assets/optimo.webp" alt="Optimo, the backbone agent of MEDA's">
-        <div class="hero-frame-shade"></div>
-        <div class="chip chip-a">OPTIMO · Backbone</div>
-        <div class="chip chip-b"><span class="pulse"></span><span data-en="System online" data-ar="النظام شغال">System online</span></div>
-      </div>
-      <img class="hero-logo" src="assets/meda-logo.png" alt="" aria-hidden="true" data-parallax="-0.1">
+        <div class="gate-shade"></div>
+        <div class="gate-body">
+          <p class="gate-kicker" data-en="Door 02 · The work" data-ar="باب 02 · الشغل">Door 02 · The work</p>
+          <h2 data-en="Interactive Environment" data-ar="البيئة التفاعلية">Interactive Environment</h2>
+          <p data-en="MEDA's work, published: previews, details and attachments." data-ar="شغل MEDA's منشور: معاينات وتفاصيل ومرفقات.">MEDA's work, published: previews, details and attachments.</p>
+          <span class="gate-enter"><span data-en="Enter" data-ar="ادخل">Enter</span><span class="arr" aria-hidden="true">→</span></span>
+        </div>
+      </a>
     </div>
   </div>
-  <a class="scroll-cue" href="#who" aria-label="Scroll down"><span data-en="Scroll" data-ar="انزل">Scroll</span><i></i></a>
 </section>
 
-<!-- ============ MARQUEE ============ -->
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track">
-    <span>AI Agents</span><b>✦</b><span>Media Systems</span><b>✦</b><span>Automation</span><b>✦</b><span>B2B Sales</span><b>✦</b><span>Motion</span><b>✦</b><span>Research</span><b>✦</b>
-    <span>AI Agents</span><b>✦</b><span>Media Systems</span><b>✦</b><span>Automation</span><b>✦</b><span>B2B Sales</span><b>✦</b><span>Motion</span><b>✦</b><span>Research</span><b>✦</b>
-  </div>
-</div>
-
-<!-- ============ WHO ============ -->
-<section class="section" id="who">
-  <p class="label reveal" data-en="[ Who we are ]" data-ar="[ إحنا مين ]">[ Who we are ]</p>
-  <div class="split">
-    <h2 class="h2 reveal"><span data-en="One human." data-ar="إنسان واحد.">One human.</span><br><span class="ice" data-en="A digital workforce." data-ar="وفريق رقمي كامل.">A digital workforce.</span></h2>
-    <p class="lead reveal" data-en="Named agents. Clear roles. Nothing ships without human approval." data-ar="وكلاء بأسماء وأدوار واضحة. ومفيش حاجة بتطلع من غير موافقة الإنسان.">Named agents. Clear roles. Nothing ships without human approval.</p>
-  </div>
-  <div class="counters">
-    <div class="counter reveal"><strong><span data-count="6">0</span></strong><small data-en="Digital agents" data-ar="وكلاء رقميون">Digital agents</small></div>
-    <div class="counter reveal"><strong><span data-count="6">0</span></strong><small data-en="Core systems" data-ar="أنظمة أساسية">Core systems</small></div>
-    <div class="counter reveal"><strong><span data-count="24">0</span>/7</strong><small data-en="Operations" data-ar="تشغيل">Operations</small></div>
-    <div class="counter reveal"><strong><span data-count="1">0</span></strong><small data-en="Human in command" data-ar="إنسان بيقود">Human in command</small></div>
-  </div>
-</section>
-
-<!-- ============ SERVICES ============ -->
-<section class="section" id="services">
+<section class="section" id="does">
   <p class="label reveal" data-en="[ What he does ]" data-ar="[ بيعمل إيه ]">[ What he does ]</p>
   <h2 class="h2 reveal"><span data-en="Six systems." data-ar="ستة أنظمة.">Six systems.</span><br><span class="outline" data-en="One core." data-ar="قلب واحد.">One core.</span></h2>
 
@@ -169,43 +136,6 @@ try{localStorage.setItem("meda-theme",document.documentElement.dataset.theme);lo
   </div>
 </section>
 
-<!-- ============ FOUNDER ============ -->
-<section class="section founder" id="founder">
-  <div class="founder-grid">
-    <div class="founder-copy">
-      <p class="label reveal" data-en="[ The founder ]" data-ar="[ المؤسس ]">[ The founder ]</p>
-      <h2 class="h2 reveal"><span data-en="Directed by a human." data-ar="بإدارة إنسان.">Directed by a human.</span><br><span class="gold" data-en="Driven by agents." data-ar="وبتنفيذ وكلاء.">Driven by agents.</span></h2>
-      <blockquote class="reveal" data-en="“Agents give you speed. Direction gives you a company.”" data-ar="«الوكلاء يدّوك سرعة. والتوجيه يدّيك شركة.»">“Agents give you speed. Direction gives you a company.”</blockquote>
-      <a class="btn btn-ghost reveal" href="who-is-mohamed.html"><span data-en="Who is Mohamed Eliwa" data-ar="مين محمد عليوة؟">Who is Mohamed Eliwa</span><span class="arr" aria-hidden="true">→</span></a>
-    </div>
-    <div class="founder-stage reveal">
-      <span class="founder-word back" aria-hidden="true">MOHAMED</span>
-      <figure class="founder-photo">
-        <img src="assets/founder-mohamed.webp" alt="Mohamed Eliwa, founder of MEDA's">
-      </figure>
-      <span class="founder-word front" aria-hidden="true">ELIWA</span>
-      <span class="founder-badge">FOUNDER / DIRECTOR</span>
-    </div>
-  </div>
-</section>
-
-<!-- ============ TEAM ============ -->
-<section class="section" id="team">
-  <p class="label reveal" data-en="[ The team ]" data-ar="[ الفريق ]">[ The team ]</p>
-  <h2 class="h2 reveal"><span data-en="Named roles." data-ar="أدوار بأسماء.">Named roles.</span><br><span class="outline" data-en="Clear accountability." data-ar="ومسؤولية واضحة.">Clear accountability.</span></h2>
-  <div class="team-grid">
-    <article class="team-card reveal"><span class="team-role" data-en="Backbone" data-ar="العمود الفقري">Backbone</span><h3>Optimo</h3><p data-en="Leadership and quality." data-ar="قيادة ومراجعة جودة.">Leadership and quality.</p></article>
-    <article class="team-card reveal"><span class="team-role" data-en="Lead Architect" data-ar="المهندس الرئيسي">Lead Architect</span><h3>Deto</h3><p data-en="System architecture." data-ar="معمارية الأنظمة.">System architecture.</p></article>
-    <article class="team-card reveal"><span class="team-role" data-en="Coordinator" data-ar="المنسق">Coordinator</span><h3>Tony</h3><p data-en="Coordination and publishing." data-ar="تنسيق ونشر.">Coordination and publishing.</p></article>
-    <article class="team-card reveal"><span class="team-role" data-en="Operations" data-ar="العمليات">Operations</span><h3>Fury</h3><p data-en="Execution and follow-through." data-ar="تنفيذ ومتابعة.">Execution and follow-through.</p></article>
-  </div>
-  <ul class="principles reveal">
-    <li><b data-en="Human approves." data-ar="الإنسان يوافق.">Human approves.</b> <span data-en="Nothing ships without Mohamed's word." data-ar="مفيش حاجة بتطلع من غير كلمة محمد.">Nothing ships without Mohamed's word.</span></li>
-    <li><b data-en="Roles, not prompts." data-ar="أدوار، مش برومبتات.">Roles, not prompts.</b> <span data-en="Every agent owns a job." data-ar="كل وكيل مسؤول عن شغلانة.">Every agent owns a job.</span></li>
-    <li><b data-en="Systems over hacks." data-ar="أنظمة، مش حلول مؤقتة.">Systems over hacks.</b> <span data-en="If it can't repeat, it isn't finished." data-ar="اللي ما يتكررش، ما خلصش.">If it can't repeat, it isn't finished.</span></li>
-  </ul>
-</section>
-
 <!-- ============ CONTACT ============ -->
 <section class="section cta" id="contact">
   <p class="label reveal" data-en="[ Contact ]" data-ar="[ تواصل ]">[ Contact ]</p>
@@ -241,7 +171,7 @@ try{localStorage.setItem("meda-theme",document.documentElement.dataset.theme);lo
   <p data-en="Directed by a human. Driven by agents." data-ar="بإدارة إنسان. وبتنفيذ وكلاء.">Directed by a human. Driven by agents.</p>
   <nav>
     <a href="who-is-mohamed.html" data-en="Who is Mohamed Eliwa" data-ar="مين محمد عليوة؟">Who is Mohamed Eliwa</a>
-    <a href="#services" data-en="What he does" data-ar="بيعمل إيه؟">What he does</a>
+    <a href="#does" data-en="What he does" data-ar="بيعمل إيه؟">What he does</a>
     <a href="#contact" data-en="Contact Mohamed" data-ar="تواصل مع محمد">Contact Mohamed</a>
   </nav>
   <small>© <span id="year"></span> MEDA's</small>

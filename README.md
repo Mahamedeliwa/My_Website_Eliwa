@@ -55,3 +55,26 @@ All imagery is Mohamed's own: MEDA logo, founder portrait, Optimo avatar
 (optimized copies in `assets/`). No third-party site assets, partner logos
 or testimonials are used. QA screenshots live in `shots/` (v1) and
 `shots-v2/` (v2) and are not part of the deploy.
+
+## v3 — Three-platform structure (local, not yet deployed)
+- `index.html` — **Start Page**: "One human. Two doors." Gate 01 → Interactive CV
+  (`who-is-mohamed.html`, founder photo), Gate 02 → Interactive Environment
+  (`environment.html`, Optimo). Below: compact "What he does" (`#does`, the six
+  minimal service cards — nav "What he does" points here) + Contact form (Supabase).
+- `who-is-mohamed.html` — **Interactive CV**: hero + honest stats (9 years,
+  6 pipelines), Journey stations (engineering / industrial B2B sales / marketing &
+  personal business / founder MEDA's), 3 dashed company slots awaiting Mohamed's
+  real data, 6 pipeline cards, "What he builds now". Every station/pipeline/slot
+  opens a side **drawer** (logo slot, brief, photo slots, data note); closes via
+  Esc / backdrop / ✕; RTL-aware (opens from inline-end). Drawer content lives in
+  the `DRAWER` dict in `script.js` (EN+AR).
+- `environment.html` — **Interactive Environment** wall skeleton: 6 work-slot
+  cards, each structured as Preview / Details / Attachments, "Wall opening soon".
+- **Hidden environment (structure only)**: pressing the MEDA's logo 4 times
+  (nav or footer, any page) opens a popup: private entrance, sign-in being
+  prepared. No fake auth, no password fields. Single logo click still navigates
+  home after a short delay.
+- Arabic font: **Cairo** (Google Fonts). EN/AR + light/dark persist as in v2.
+- QA screenshots in `shots-v3/`. Data still needed from Mohamed: companies
+  (name/logo/role/period/photos), university + graduation year, CV PDF,
+  first wall posts (preview/details/attachments).
