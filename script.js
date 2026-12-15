@@ -276,6 +276,16 @@
   function L() { return root.lang === "ar" ? "ar" : "en"; }
   function t(o) { return o[L()] || o.en; }
 
+  /* Page-1 entrance: JS-triggered so it always plays visibly (Mohamed explicitly wants it; ignore reduced-motion here) */
+  var s1 = document.querySelector(".cvx-s1");
+  if (s1) {
+    s1.classList.add("cvx-prep");
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      s1.classList.add("cvx-play");
+      setTimeout(function () { s1.classList.remove("cvx-prep"); }, 2200);
+    }); });
+  }
+
   /* Arch hero photo rotator: 3 real photos, crossfade + Ken Burns, 3s */
   var arch = document.getElementById("cvxArch");
   if (arch) {
@@ -289,7 +299,7 @@
       arch.dataset.front = idx;
     }
     function step() { show(idx + 1); }
-    function restart() { if (timer) clearInterval(timer); if (!reduced) timer = setInterval(function () { if (!document.hidden) step(); }, 3000); }
+    function restart() { if (timer) clearInterval(timer); timer = setInterval(function () { if (!document.hidden) step(); }, 3000); }
     show(0); restart();
     arch.addEventListener("click", function () { step(); restart(); });
     archDots.forEach(function (d) { d.addEventListener("click", function () { show(parseInt(d.getAttribute("data-arch-dot"), 10)); restart(); }); });

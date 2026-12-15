@@ -646,3 +646,41 @@ html[data-theme="light"] body.cvx .cvx-map a{background:rgba(255,253,246,.6)}
 .cvx-s1 .cvx-name::after{bottom:-.24em}
 .cvx-s1 .cvx-hero-text{background:linear-gradient(155deg,rgba(38,58,94,.34),rgba(22,35,60,.24) 55%,rgba(227,185,89,.06))}
 @media(max-width:900px){.cvx-s1 .cvx-role-line{font-size:clamp(1.12rem,3.1vw,1.42rem);letter-spacing:-.01em}}
+
+/* ===== CV page 1 — defect fixes: guaranteed entrance, perf, concentric frame ===== */
+/* entrance only via JS prep/play classes; visible by default if JS fails */
+.cvx-s1 .cvx-in,.cvx-s1 .cvx-arch,.cvx-s1 .cvx-arch-dots,.cvx-s1 .cvx-name::after,.cvx-s1 .cvx-phone span::after{animation:none}
+.cvx-s1.cvx-prep .cvx-in{opacity:0;transform:translateY(28px) scale(.96)}
+.cvx-s1.cvx-prep.cvx-play .cvx-in{animation:cvxIn .48s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i,0)*120ms)}
+.cvx-s1.cvx-prep .cvx-arch{clip-path:inset(100% 0 0 0)}
+.cvx-s1.cvx-prep.cvx-play .cvx-arch{animation:cvxArchIn .85s cubic-bezier(.22,1,.36,1) .15s both}
+.cvx-s1.cvx-prep .cvx-arch-dots{opacity:0}
+.cvx-s1.cvx-prep.cvx-play .cvx-arch-dots{animation:cvxIn .48s cubic-bezier(.22,1,.36,1) .95s both}
+.cvx-s1.cvx-prep.cvx-play .cvx-name::after{animation:cvxRule .8s cubic-bezier(.22,1,.36,1) .6s both}
+.cvx-s1.cvx-prep.cvx-play .cvx-phone span::after{animation:cvxRule .9s cubic-bezier(.22,1,.36,1) 1.05s both}
+.cvx-s1.cvx-prep.cvx-play .cvx-hero-visual::before{animation:cvxFrameIn .9s ease .35s both}
+.cvx-s1.cvx-prep.cvx-play .cvx-hero-visual::after{animation:cvxBloom 1.4s ease-out .15s both}
+/* Mohamed explicitly wants page-1 motion: override reduced-motion here */
+@media(prefers-reduced-motion:reduce){
+  .cvx-s1.cvx-prep.cvx-play .cvx-in{animation:cvxIn .48s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i,0)*120ms)}
+  .cvx-s1.cvx-prep.cvx-play .cvx-arch{animation:cvxArchIn .85s cubic-bezier(.22,1,.36,1) .15s both}
+  .cvx-s1.cvx-prep.cvx-play .cvx-arch-dots{animation:cvxIn .48s cubic-bezier(.22,1,.36,1) .95s both}
+  .cvx-s1 .cvx-arch-img{transition:opacity .55s ease,clip-path .6s cubic-bezier(.22,1,.36,1)}
+  .cvx-s1 .cvx-arch-dot.is-on::after{animation:cvxFill 3s linear both}
+}
+/* perf: lighter glass blur, more opaque surfaces, cheaper glows, no Ken Burns transform */
+.cvx-s1 .cvx-hero-text{background:linear-gradient(155deg,rgba(38,58,94,.58),rgba(22,35,60,.50) 55%,rgba(227,185,89,.10));backdrop-filter:blur(8px) saturate(1.2);-webkit-backdrop-filter:blur(8px) saturate(1.2)}
+html[data-theme="light"] .cvx-s1 .cvx-hero-text{background:linear-gradient(155deg,rgba(255,253,246,.78),rgba(255,250,238,.64) 55%,rgba(227,185,89,.16))}
+.cvx-s1 .cvx-phone,.cvx-s1 .cvx-soc,.cvx-s1 .cvx-arch-dots,body.cvx .toggle,body.cvx .cvx-map a{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.cvx-s1 .cvx-download{backdrop-filter:none;-webkit-backdrop-filter:none}
+.cvx-s1 .hero-bg::before{filter:none}
+.cvx-s1 .cvx-hero-visual::after{filter:blur(18px)}
+.cvx-s1 .glow-a,.cvx-s1 .glow-b{filter:blur(60px)}
+.cvx-s1 .cvx-arch-img{transition:opacity .55s ease,clip-path .6s cubic-bezier(.22,1,.36,1)}
+.cvx-s1 .cvx-arch-img:nth-child(1).is-on{transform:scale(1.42) translateY(3%)}
+.cvx-s1 .cvx-arch-img:nth-child(2).is-on,.cvx-s1 .cvx-arch-img:nth-child(3).is-on{transform:scale(1.06)}
+/* concentric offset outline: uniform 14px gap on every side */
+.cvx-s1 .cvx-hero-visual::before{top:-14px;left:-14px;right:-14px;inset-inline:-14px;height:auto;bottom:calc(2.65rem - 14px);border-radius:999px 999px calc(var(--radius) + 14px) calc(var(--radius) + 14px);transform:none;animation:none}
+html[dir="rtl"] .cvx-s1 .cvx-hero-visual::before{transform:none}
+/* icons span exactly the download width */
+.cvx-s1 .cvx-socials{width:min(330px,100%);justify-content:space-between;gap:0}
