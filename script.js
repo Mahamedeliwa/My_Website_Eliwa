@@ -282,7 +282,7 @@
     s1.classList.add("cvx-prep");
     requestAnimationFrame(function () { requestAnimationFrame(function () {
       s1.classList.add("cvx-play");
-      setTimeout(function () { s1.classList.remove("cvx-prep"); }, 2200);
+      setTimeout(function () { s1.classList.remove("cvx-prep"); }, 3800);
     }); });
   }
 
@@ -299,10 +299,21 @@
       arch.dataset.front = idx;
     }
     function step() { show(idx + 1); }
-    function restart() { if (timer) clearInterval(timer); timer = setInterval(function () { if (!document.hidden) step(); }, 3000); }
-    show(0); restart();
-    arch.addEventListener("click", function () { step(); restart(); });
-    archDots.forEach(function (d) { d.addEventListener("click", function () { show(parseInt(d.getAttribute("data-arch-dot"), 10)); restart(); }); });
+    /* dwell: first photo 7s, then 5s each (manual click resets at 5s) */
+    function schedule(ms) {
+      if (timer) clearTimeout(timer);
+      arch.style.setProperty("--dwell", (ms / 1000) + "s");
+      var dotsEl = document.querySelector(".cvx-arch-dots");
+      if (dotsEl) dotsEl.style.setProperty("--dwell", (ms / 1000) + "s");
+      timer = setTimeout(function tick() {
+        if (document.hidden) { timer = setTimeout(tick, 1000); return; }
+        schedule(5000); step();
+      }, ms);
+    }
+    function restart() { schedule(5000); }
+    show(0); schedule(7000);
+    arch.addEventListener("click", function () { restart(); step(); });
+    archDots.forEach(function (d) { d.addEventListener("click", function () { restart(); show(parseInt(d.getAttribute("data-arch-dot"), 10)); }); });
   }
 
   /* Screen mini-map */
