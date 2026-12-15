@@ -276,25 +276,23 @@
   function L() { return root.lang === "ar" ? "ar" : "en"; }
   function t(o) { return o[L()] || o.en; }
 
-  /* Cylinder hero */
-  var cyl = document.getElementById("cvxCyl"), stage = document.getElementById("cvxCylStage");
-  if (cyl) {
-    var panels = Array.prototype.slice.call(cyl.children), N = panels.length, idx = 0, timer = null, paused = false;
-    function layout() {
-      /* 3-photo cylinder arc: front flat, sides curved away; positions rotate */
-      panels.forEach(function (p, i) {
-        var rel = ((i - idx) % N + N) % N; /* 0 front, 1 right, 2 left */
-        if (rel === 0) { p.style.transform = "translateX(0) rotateY(0deg) scale(1)"; p.style.opacity = "1"; p.style.filter = "none"; p.style.zIndex = "3"; }
-        else if (rel === 1) { p.style.transform = "translateX(64%) rotateY(-54deg) scale(.9)"; p.style.opacity = ".88"; p.style.filter = "brightness(.74) saturate(.88)"; p.style.zIndex = "2"; }
-        else { p.style.transform = "translateX(-64%) rotateY(54deg) scale(.9)"; p.style.opacity = ".88"; p.style.filter = "brightness(.74) saturate(.88)"; p.style.zIndex = "2"; }
-      });
-      cyl.dataset.front = idx;
+  /* Arch hero photo rotator: 3 real photos, crossfade + Ken Burns, 3s */
+  var arch = document.getElementById("cvxArch");
+  if (arch) {
+    var imgs = Array.prototype.slice.call(arch.querySelectorAll(".cvx-arch-img"));
+    var archDots = Array.prototype.slice.call(document.querySelectorAll("[data-arch-dot]"));
+    var N = imgs.length, idx = 0, timer = null;
+    function show(i) {
+      idx = ((i % N) + N) % N;
+      imgs.forEach(function (im, j) { im.classList.toggle("is-on", j === idx); });
+      archDots.forEach(function (d, j) { d.classList.toggle("is-on", j === idx); });
+      arch.dataset.front = idx;
     }
-    function step() { idx = (idx + 1) % N; layout(); }
-    function start() { if (reduced || timer) return; timer = setInterval(function () { if (!paused && !document.hidden) step(); }, 3000); }
-    layout(); start();
-    window.addEventListener("resize", layout);
-    cyl.addEventListener("click", step);
+    function step() { show(idx + 1); }
+    function restart() { if (timer) clearInterval(timer); if (!reduced) timer = setInterval(function () { if (!document.hidden) step(); }, 3000); }
+    show(0); restart();
+    arch.addEventListener("click", function () { step(); restart(); });
+    archDots.forEach(function (d) { d.addEventListener("click", function () { show(parseInt(d.getAttribute("data-arch-dot"), 10)); restart(); }); });
   }
 
   /* Screen mini-map */
