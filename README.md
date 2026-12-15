@@ -78,3 +78,17 @@ or testimonials are used. QA screenshots live in `shots/` (v1) and
 - QA screenshots in `shots-v3/`. Data still needed from Mohamed: companies
   (name/logo/role/period/photos), university + graduation year, CV PDF,
   first wall posts (preview/details/attachments).
+
+## v4 Interactive CV (2026-12-15, local — not yet published)
+`who-is-mohamed.html` rebuilt as seven screens: cylinder hero (3s rotation),
+Mohamed as text with real numbers, companies as market territories
+(Europa Solar, SR-Group, Makkawy, Agayeb, SE Digital Agency, MEDA's),
+projects, courses + education, skills constellation (click re-centers the
+field), contact with real details + CV PDF download
+(`assets/Mahamed_Eliwa_Sales_Engineer.pdf`).
+Core mechanic: selection = coordinates — a clicked node expands via
+clip-path from its exact rect into a full-screen environment (450ms),
+background steps back; back/Esc reverses and returns focus.
+Content strictly from Mohamed's CV PDF; logos/photos and a few numbers
+remain question slots. New CSS/JS scoped under `.cvx` / `body.cvx`;
+index/environment untouched. QA screenshots in `shots-v4/`.

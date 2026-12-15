@@ -266,3 +266,241 @@
   var year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 })();
+
+/* ---------- v4: Interactive CV (scoped to body.cvx) ---------- */
+(function () {
+  "use strict";
+  if (!document.body.classList.contains("cvx")) return;
+  var root = document.documentElement;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function L() { return root.lang === "ar" ? "ar" : "en"; }
+  function t(o) { return o[L()] || o.en; }
+
+  /* Cylinder hero */
+  var cyl = document.getElementById("cvxCyl"), stage = document.getElementById("cvxCylStage");
+  if (cyl) {
+    var panels = Array.prototype.slice.call(cyl.children), N = panels.length, idx = 0, timer = null, paused = false;
+    function layout() {
+      var w = cyl.offsetWidth, r = Math.round((w / 2) / Math.tan(Math.PI / N)) + 26;
+      panels.forEach(function (p, i) {
+        p.style.transform = "rotateY(" + (i * 360 / N) + "deg) translateZ(" + r + "px)";
+        var rel = ((i - idx) % N + N) % N, dist = Math.min(rel, N - rel);
+        p.style.opacity = dist === 0 ? "1" : dist === 1 ? ".82" : ".38";
+        p.style.filter = dist === 0 ? "none" : "brightness(.72) saturate(.85)";
+      });
+      cyl.style.transform = "rotateY(" + (-idx * 360 / N) + "deg)";
+    }
+    function step() { idx = (idx + 1) % N; layout(); }
+    function start() { if (reduced || timer) return; timer = setInterval(function () { if (!paused && !document.hidden) step(); }, 3000); }
+    layout(); start();
+    window.addEventListener("resize", layout);
+    ["mouseenter", "touchstart", "focusin"].forEach(function (e) { stage.addEventListener(e, function () { paused = true; }, { passive: true }); });
+    ["mouseleave", "touchend", "focusout"].forEach(function (e) { stage.addEventListener(e, function () { paused = false; }, { passive: true }); });
+    cyl.addEventListener("click", step);
+  }
+
+  /* Screen mini-map */
+  var dots = document.querySelectorAll("[data-cvx-dot]");
+  if ("IntersectionObserver" in window) {
+    var sio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) dots.forEach(function (d) { d.classList.toggle("on", d.getAttribute("data-cvx-dot") === e.target.getAttribute("data-cvx-screen")); }); });
+    }, { threshold: 0.35 });
+    document.querySelectorAll("[data-cvx-screen]").forEach(function (s) { sio.observe(s); });
+  }
+
+  /* Environments: selection = coordinates, element becomes the place */
+  var Q = { en: "? — question for Mohamed", ar: "؟ — سؤال لمحمد" };
+  function companySlots() {
+    return [
+      { b: { en: "Capability he walked out with", ar: "القدرة اللي خرج بيها" }, q: Q },
+      { b: { en: "A number that proves it", ar: "رقم يثبتها" }, q: Q },
+      { b: { en: "Client type he can now reach", ar: "نوع العميل اللي بقى يوصل له" }, q: Q }
+    ];
+  }
+  var ZONES = {
+    solar: { en: "Solar Energy", ar: "طاقة شمسية" }, outdoor: { en: "Outdoor Advertising", ar: "إعلانات خارجية" },
+    realestate: { en: "Real Estate", ar: "عقارات" }, retail: { en: "Retail", ar: "ريتيل" },
+    digital: { en: "Digital Marketing", ar: "تسويق رقمي" }, leadgen: { en: "Lead Generation & CRM", ar: "Lead Generation و CRM" }
+  };
+  function slot(bEn,bAr,vEn,vAr){return{b:{en:bEn,ar:bAr},v:{en:vEn,ar:vAr}};}
+  var ENV = {
+    europa:{screen:3,name:{en:"Europa Solar",ar:"أوروبا سولار"},role:{en:"Sales Executive · Aug 2025–Aug 2026 · Shibin El-Kom",ar:"تنفيذي مبيعات · أغسطس 2025–أغسطس 2026 · شبين الكوم"},fact:ZONES.solar,photos:true,logoQ:true,slots:[
+      slot("Capability he walked out with","القدرة اللي خرج بيها","CRM design + Apps Script automation — lead scoring, WhatsApp shortcuts, stage history, duplicate prevention, reminders — adopted company-wide","تصميم CRM + أتمتة Apps Script — تقييم عملاء، اختصارات واتساب، تاريخ مراحل، منع تكرار، تنبيهات — اتعممت على الشركة كلها"),
+      slot("The number","الرقم","~420 active leads managed · 10+ contracts signed","حوالي 420 عميل محتمل نشط · +10 عقود موقعة"),
+      slot("Client type he can now reach","نوع العميل اللي بقى يوصل له","Residential + commercial solar buyers","عملاء طاقة شمسية سكني وتجاري")]},
+    srgroup:{screen:3,name:{en:"SR-Group",ar:"SR-Group"},role:{en:"Sales Representative · Aug 2020–Feb 2024 · Shibin El-Kom / Benha / Tanta",ar:"مندوب مبيعات · أغسطس 2020–فبراير 2024 · شبين الكوم / بنها / طنطا"},fact:ZONES.outdoor,photos:true,logoQ:true,slots:[
+      slot("Capability he walked out with","القدرة اللي خرج بيها","Full-cycle ROI selling — prospecting to renewal, with zero company marketing or CRM support","بيع ROI بدورة كاملة — من التنقيب للتجديد، من غير أي دعم تسويق أو CRM من الشركة"),
+      slot("The number","الرقم","EGP 400,000 — largest single contract in agency history · SME renewals >40%","400,000 جنيه — أكبر عقد في تاريخ الوكالة · تجديدات SME أكتر من 40%"),
+      slot("Client type he can now reach","نوع العميل اللي بقى يوصل له","SMEs across 3 governorates","شركات صغيرة ومتوسطة في 3 محافظات")]},
+    makkawy:{screen:3,name:{en:"Makkawy Real Estate",ar:"مكاوي للاستثمار العقاري"},role:{en:"Sales Agent · Oct 2024–Jan 2025 · Shibin El-Kom",ar:"وكيل مبيعات · أكتوبر 2024–يناير 2025 · شبين الكوم"},fact:ZONES.realestate,photos:true,logoQ:true,slots:[
+      slot("Capability he walked out with","القدرة اللي خرج بيها","Consultative comparison selling across concurrent developments","بيع استشاري بالمقارنة بين مشروعات متزامنة"),
+      slot("The number","الرقم","Closed a residential unit within 3 months","قفل وحدة سكنية في 3 شهور"),
+      slot("Client type he can now reach","نوع العميل اللي بقى يوصل له","Delta buyers of off-plan Greater Cairo + North Coast — across the trust/distance gap","مشترين من الدلتا لمشروعات القاهرة الكبرى والساحل الشمالي — عبر فجوة الثقة والمسافة")]},
+    agayeb:{screen:3,name:{en:"Agayeb Sports Wear",ar:"عجايب للملابس الرياضية"},role:{en:"Retail Sales Associate · Jan 2018–Jan 2020 · Shibin El-Kom",ar:"مبيعات ريتيل · يناير 2018–يناير 2020 · شبين الكوم"},fact:ZONES.retail,photos:true,logoQ:true,slots:[
+      slot("Capability he walked out with","القدرة اللي خرج بيها","High-volume face-to-face selling, multi-branch","بيع مباشر بحجم عالي، في فروع متعددة"),
+      slot("The number","الرقم","30–40 customer interactions/day · daily sales >EGP 6,000 vs EGP 300 average item","30–40 تفاعل عميل يومياً · مبيعات يومية أكتر من 6,000 جنيه مقابل متوسط قطعة 300 جنيه"),
+      slot("Client type he can now reach","نوع العميل اللي بقى يوصل له","Walk-in retail customers","عملاء ريتيل مباشرين")]},
+    se:{screen:3,name:{en:"SE Digital Agency",ar:"SE Digital Agency"},role:{en:"Sales Team Leader · Sep 2026–Present · Heliopolis, Cairo",ar:"قائد فريق مبيعات · سبتمبر 2026–حالياً · مصر الجديدة، القاهرة"},fact:ZONES.leadgen,photos:true,logoQ:true,slots:[
+      slot("Capability he walked out with","القدرة اللي خرج بيها","Leading a sales team; managing the B2B pipeline for digital marketing services","قيادة فريق مبيعات وإدارة بايبلاين B2B لخدمات التسويق الرقمي"),
+      slot("The number","الرقم","? — question for Mohamed","؟ — سؤال لمحمد"),
+      slot("Client type he can now reach","نوع العميل اللي بقى يوصل له","Businesses buying digital marketing services","شركات بتشتري خدمات تسويق رقمي")]},
+    meda:{screen:3,name:{en:"MEDA's",ar:"MEDA's"},role:{en:"Founder — Mohamed Eliwa's Digital Agents",ar:"المؤسس — وكلاء محمد عليوة الرقميون"},fact:ZONES.digital,photos:true,logo:"assets/meda-logo.png",slots:[
+      slot("Capability","القدرة","Directing a named team of digital agents with human approval on everything that ships","قيادة فريق وكلاء رقميين بأسماء وأدوار وبموافقة إنسانية على كل حاجة بتطلع"),
+      slot("The number","الرقم","? — question for Mohamed","؟ — سؤال لمحمد"),
+      slot("Client type","نوع العميل","? — question for Mohamed","؟ — سؤال لمحمد")]},
+    "project-crm":{screen:4,name:{en:"CRM & AI Proposal Tools",ar:"أدوات CRM ومقترحات ذكاء اصطناعي"},role:{en:"Internal tools, built by vibe-coding",ar:"أدوات داخلية، اتبنت بالـvibe-coding"},fact:{en:"Projects",ar:"المشاريع"},photos:true,logoQ:true,slots:[
+      slot("What it is","إيه ده","Custom CRM on Google Sheets + Apps Script + Cloudflare; AI presentation/proposal templates","CRM مخصص على Google Sheets + Apps Script + Cloudflare؛ قوالب عروض ومقترحات بالذكاء الاصطناعي"),
+      slot("Result","النتيجة","Europa's CRM adopted company-wide","CRM أوروبا اتعمم على الشركة كلها"),
+      slot("Link / preview","لينك / معاينة","? — question for Mohamed","؟ — سؤال لمحمد")]},
+    "project-shibinbook":{screen:4,name:{en:"ShibinBook",ar:"ShibinBook"},role:{en:"Founder · Aug 2021–Jun 2022",ar:"المؤسس · أغسطس 2021–يونيو 2022"},fact:{en:"Projects",ar:"المشاريع"},photos:true,logoQ:true,slots:[
+      slot("What it was","كان إيه","Local business directory for Shibin El-Kom, outsourced dev team","دليل أعمال محلي لشبين الكوم، بفريق تطوير خارجي"),
+      slot("The number","الرقم","150+ listings · operated 2 months, paused on liquidity","أكتر من 150 نشاط · اشتغل شهرين وتوقف بسبب السيولة"),
+      slot("The lesson","الدرس","Capital runway + phased MVP","مدرج رأس مال + MVP على مراحل")]},
+    "project-meda":{screen:4,name:{en:"MEDA's",ar:"MEDA's"},role:{en:"Digital agents, directed by a human",ar:"وكلاء رقميون، بقيادة إنسان"},fact:{en:"Projects",ar:"المشاريع"},photos:true,logo:"assets/meda-logo.png",slots:[
+      slot("What it is","إيه ده","A team of named digital agents — architecture, coordination, operations, research, media","فريق وكلاء رقميين بأسماء — معمارية وتنسيق وعمليات وبحث وميديا"),
+      slot("Result so far","النتيجة لحد دلوقتي","? — question for Mohamed","؟ — سؤال لمحمد"),
+      slot("Link / preview","لينك / معاينة","The Interactive Environment wall","حائط البيئة التفاعلية")]},
+    "course-sales":{screen:5,name:{en:"Strategic Sales Management",ar:"إدارة المبيعات الاستراتيجية"},role:{en:"Specialization — FIA via Coursera · 2025–2026, in progress",ar:"تخصص — FIA عبر Coursera · 2025–2026، قيد الدراسة"},fact:{en:"Courses",ar:"الكورسات"},photos:false,logoQ:true,slots:[
+      slot("Provider","الجهة","FIA via Coursera","FIA عبر Coursera"),slot("Year","السنة","2025–2026 (in progress)","2025–2026 (قيد الدراسة)"),
+      slot("Certificate","الشهادة","? — question for Mohamed","؟ — سؤال لمحمد")]},
+    "course-ibnsouq":{screen:5,name:{en:"Ibn Souq 24h Business",ar:"ابن سوق 24 ساعة بيزنس"},role:{en:"Udemy — 6-course series",ar:"Udemy — سلسلة 6 كورسات"},fact:{en:"Courses",ar:"الكورسات"},photos:false,logoQ:true,slots:[
+      slot("Focus","التركيز","Business planning & project development","تخطيط أعمال وتطوير مشاريع"),slot("Provider","الجهة","Udemy","Udemy"),
+      slot("Year","السنة","? — question for Mohamed","؟ — سؤال لمحمد")]},
+    "course-ai":{screen:5,name:{en:"AI Automation Kickstart",ar:"AI Automation Kickstart"},role:{en:"Udemy",ar:"Udemy"},fact:{en:"Courses",ar:"الكورسات"},photos:false,logoQ:true,slots:[
+      slot("Focus","التركيز","Workflow mapping & design","رسم وتصميم سير العمل"),slot("Provider","الجهة","Udemy","Udemy"),
+      slot("Year","السنة","? — question for Mohamed","؟ — سؤال لمحمد")]}
+  };
+  var envEl = null, envKey = null, lastEl = null, lastRect = null, closing = false;
+  function clipFromRect(r) {
+    var top = Math.max(r.top, 0), left = Math.max(r.left, 0);
+    var bottom = Math.max(window.innerHeight - r.bottom, 0), right = Math.max(window.innerWidth - r.right, 0);
+    return "inset(" + top + "px " + right + "px " + bottom + "px " + left + "px round 20px)";
+  }
+  function renderEnv() {
+    var d = ENV[envKey]; if (!d || !envEl) return;
+    var mini = "";
+    for (var i = 1; i <= 7; i++) mini += '<span class="' + (i === d.screen ? "on" : "") + '">0' + i + "</span>";
+    envEl.innerHTML = '<div class="cvx-env-inner">' +
+      '<div class="cvx-env-top"><button class="cvx-env-back" type="button">' + (L() === "ar" ? "رجوع ←" : "← Back") + '</button>' +
+      '<div class="cvx-env-minimap" aria-hidden="true">' + mini + "</div></div>" +
+      '<div class="cvx-env-center">' +
+      '<div class="cvx-env-logo">' + (d.logo ? '<img src="' + d.logo + '" alt="">' : (L() === "ar" ? "؟ لوجو" : "? LOGO")) + "</div>" +
+      '<h3 class="cvx-env-name">' + t(d.name) + '</h3><p class="cvx-env-role">' + t(d.role) + "</p>" +
+      '<div class="cvx-env-derived">' + d.slots.map(function (s) { return '<div class="cvx-env-slot"><b>' + t(s.b) + "</b>" + t(s.v) + "</div>"; }).join("") + "</div>" +
+      (d.photos ? '<div class="cvx-env-photos"><figure>' + (L() === "ar" ? "؟ صورة" : "? PHOTO") + '</figure><figure>' + (L() === "ar" ? "؟ صورة" : "? PHOTO") + "</figure></div>" : "") +
+      "</div>" +
+      '<div class="cvx-env-footer"><span>' + t(d.name) + '</span><span class="cvx-env-fact">' + t(d.fact) + "</span></div>" +
+      "</div>";
+    envEl.querySelector(".cvx-env-back").addEventListener("click", closeEnv);
+  }
+  function openEnv(key, el) {
+    if (!ENV[key]) return;
+    envKey = key; lastEl = el; lastRect = el.getBoundingClientRect(); closing = false;
+    if (!envEl) {
+      envEl = document.createElement("div");
+      envEl.className = "cvx-env"; envEl.setAttribute("role", "dialog"); envEl.setAttribute("aria-modal", "true");
+      document.body.appendChild(envEl);
+    }
+    renderEnv();
+    envEl.scrollTop = 0;
+    envEl.style.clipPath = reduced ? "inset(0 round 0px)" : clipFromRect(lastRect);
+    envEl.classList.add("open");
+    document.body.classList.add("locked", "cvx-env-open");
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      envEl.style.clipPath = "inset(0px 0px 0px 0px round 0px)";
+      var b = envEl.querySelector(".cvx-env-back"); if (b) b.focus();
+    }); });
+  }
+  function closeEnv() {
+    if (!envEl || closing || !envEl.classList.contains("open")) return;
+    closing = true;
+    var r = lastEl ? lastEl.getBoundingClientRect() : lastRect;
+    envEl.style.clipPath = reduced ? "inset(0 round 0px)" : clipFromRect(r);
+    document.body.classList.remove("cvx-env-open");
+    setTimeout(function () {
+      envEl.classList.remove("open"); document.body.classList.remove("locked"); closing = false;
+      if (lastEl && lastEl.focus) lastEl.focus();
+    }, reduced ? 0 : 460);
+  }
+  document.querySelectorAll("[data-env]").forEach(function (el) {
+    el.addEventListener("click", function () { openEnv(el.getAttribute("data-env"), el); });
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeEnv(); });
+  var lt = document.getElementById("langToggle");
+  if (lt) lt.addEventListener("click", function () { setTimeout(function () { if (envEl && envEl.classList.contains("open")) renderEnv(); layoutSkills(currentSkill); }, 0); });
+
+  /* Skills constellation: click re-centers the field */
+  var field = document.getElementById("cvxField"), lines = document.getElementById("cvxFieldLines"), proof = document.getElementById("cvxProof");
+  var skills = Array.prototype.slice.call(document.querySelectorAll(".cvx-skill"));
+  var RELATED = {
+    pipeline:["cold","crm","retention"], cold:["pipeline","campaign","market"],
+    closing:["retention","proposal","relationships"], retention:["closing","relationships","pipeline"],
+    crm:["pipeline","ai","cold"], ai:["crm","proposal","campaign"],
+    market:["campaign","cold"], campaign:["market","ai","cold"],
+    proposal:["closing","ai"], relationships:["retention","closing"]
+  };
+  var PROOF = {
+    pipeline:{en:"Proof: ~420-lead pipeline at Europa Solar; B2B pipeline at SE Digital Agency.",ar:"الدليل: بايبلاين حوالي 420 عميل في أوروبا سولار؛ وبايبلاين B2B في SE Digital Agency."},
+    cold:{en:"Proof: 420 leads from Sahara Expo 2024/2025, structured follow-up + technical qualification.",ar:"الدليل: 420 عميل من Sahara Expo 2024/2025، متابعة منظمة وتأهيل تقني."},
+    closing:{en:"Proof: EGP 400,000 contract — the largest in SR-Group history; 10+ solar contracts.",ar:"الدليل: عقد 400,000 جنيه — الأكبر في تاريخ SR-Group؛ وأكتر من 10 عقود طاقة شمسية."},
+    retention:{en:"Proof: SME renewal rate above 40% at SR-Group.",ar:"الدليل: نسبة تجديد SME أكتر من 40% في SR-Group."},
+    crm:{en:"Proof: built Europa's Sheets + Apps Script CRM — now used company-wide.",ar:"الدليل: بنى CRM أوروبا على Sheets + Apps Script — وبيتستخدم في الشركة كلها دلوقتي."},
+    ai:{en:"Proof: AI proposal/presentation tools; AI Automation Kickstart (Udemy).",ar:"الدليل: أدوات مقترحات وعروض بالذكاء الاصطناعي؛ كورس AI Automation Kickstart على Udemy."},
+    market:{en:"Proof: reframed Europa's pitch against above-market pricing — quality + post-sale support.",ar:"الدليل: أعاد صياغة عرض أوروبا ضد تسعير فوق السوق — جودة ودعم ما بعد البيع."},
+    campaign:{en:"Proof: targeted campaigns across solar, outdoor and digital marketing.",ar:"الدليل: حملات مستهدفة عبر الطاقة الشمسية والإعلانات الخارجية والتسويق الرقمي."},
+    proposal:{en:"Proof: AI presentation/proposal templates built for internal sales use.",ar:"الدليل: قوالب عروض ومقترحات بالذكاء الاصطناعي للاستخدام الداخلي في المبيعات."},
+    relationships:{en:"Proof: >40% SME renewals across 3 governorates at SR-Group.",ar:"الدليل: تجديدات SME أكتر من 40% في 3 محافظات في SR-Group."}
+  };
+  var currentSkill = null, lastSkillEl = null;
+  function pos(el, x, y) { el.style.left = (L() === "ar" ? 100 - x : x) + "%"; el.style.top = y + "%"; }
+  function drawLines() {
+    if (!field || !lines) return;
+    var W = field.offsetWidth, H = field.offsetHeight, html = "";
+    skills.forEach(function (a) {
+      (RELATED[a.getAttribute("data-skill")] || []).forEach(function (k) {
+        var b = skills.filter(function (s) { return s.getAttribute("data-skill") === k; })[0]; if (!b) return;
+        var dim = currentSkill && a.getAttribute("data-skill") !== currentSkill && k !== currentSkill;
+        html += '<line x1="' + parseFloat(a.style.left) / 100 * W + '" y1="' + parseFloat(a.style.top) / 100 * H + '" x2="' + parseFloat(b.style.left) / 100 * W + '" y2="' + parseFloat(b.style.top) / 100 * H + '" opacity="' + (dim ? ".25" : "1") + '"/>';
+      });
+    });
+    lines.setAttribute("viewBox", "0 0 " + W + " " + H);
+    lines.innerHTML = html;
+  }
+  function layoutSkills(centerKey) {
+    currentSkill = centerKey;
+    if (!centerKey) {
+      skills.forEach(function (el) { pos(el, +el.getAttribute("data-x"), +el.getAttribute("data-y")); el.classList.remove("is-sun", "is-far"); });
+      if (proof) proof.hidden = true;
+    } else {
+      var rel = RELATED[centerKey] || [], ri = 0, fi = 0;
+      var FAR = [[12,13],[88,13],[10,52],[90,52],[18,74],[82,74],[50,77]];
+      skills.forEach(function (el) {
+        var k = el.getAttribute("data-skill");
+        el.classList.toggle("is-sun", k === centerKey);
+        if (k === centerKey) { pos(el, 50, 30); el.classList.remove("is-far"); }
+        else if (rel.indexOf(k) > -1) {
+          var a = (ri++ / Math.max(rel.length, 1)) * Math.PI * 2 - Math.PI / 2;
+          pos(el, 50 + Math.cos(a) * 26, 30 + Math.sin(a) * 20); el.classList.remove("is-far");
+        } else {
+          var s = FAR[fi++ % FAR.length];
+          pos(el, s[0], s[1]); el.classList.add("is-far");
+        }
+      });
+      if (proof) { proof.hidden = false; var pt=document.getElementById("cvxProofText"); if(pt&&PROOF[centerKey]) pt.textContent=t(PROOF[centerKey]); }
+    }
+    setTimeout(drawLines, reduced ? 0 : 470);
+    drawLines();
+  }
+  skills.forEach(function (el) {
+    el.addEventListener("click", function () {
+      var k = el.getAttribute("data-skill");
+      if (currentSkill === k) { layoutSkills(null); }
+      else { lastSkillEl = el; layoutSkills(k); }
+    });
+  });
+  var proofBack = document.getElementById("cvxProofBack");
+  if (proofBack) proofBack.addEventListener("click", function () { layoutSkills(null); if (lastSkillEl) lastSkillEl.focus(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && currentSkill) layoutSkills(null); });
+  layoutSkills(null);
+  window.addEventListener("resize", drawLines);
+})();

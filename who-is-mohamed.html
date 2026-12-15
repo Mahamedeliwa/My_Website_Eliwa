@@ -20,7 +20,7 @@ try{localStorage.setItem("meda-theme",document.documentElement.dataset.theme);lo
 </script>
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="cvx">
 <div class="progress" id="progress"></div>
 
 <header class="nav" id="nav">
@@ -43,81 +43,133 @@ try{localStorage.setItem("meda-theme",document.documentElement.dataset.theme);lo
   <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </header>
 
-<main id="top">
+<main id="top" class="cvx-main">
 
-<!-- ============ CV HERO ============ -->
-<section class="section profile-hero">
-  <div class="profile-grid">
-    <div class="profile-photo reveal">
-      <div class="founder-stage" style="width:100%">
-        <span class="founder-word back" aria-hidden="true">MOHAMED</span>
-        <figure class="founder-photo"><img src="assets/founder-mohamed.webp" alt="Mohamed Eliwa, founder of MEDA's"></figure>
-        <span class="founder-word front" aria-hidden="true">ELIWA</span>
-        <span class="founder-badge">FOUNDER / DIRECTOR</span>
-      </div>
-    </div>
-    <div>
-      <h1 class="profile-name reveal"><span data-en="Mohamed" data-ar="محمد">Mohamed</span><br><span class="gold" data-en="Eliwa" data-ar="عليوة">Eliwa</span></h1>
-      <p class="profile-role reveal" data-en="Mechanical Engineer · B2B Sales &amp; Business Development · Founder of MEDA's" data-ar="مهندس ميكانيكا · مبيعات B2B وتطوير أعمال · مؤسس MEDA's">Mechanical Engineer · B2B Sales &amp; Business Development · Founder of MEDA's</p>
-      <p class="lead reveal" data-en="Nine years across sales, marketing and personal business. Now building digital-agent systems that multiply one person's output." data-ar="تسع سنين عبر المبيعات والتسويق والبيزنس الشخصي. ودلوقتي بيبني أنظمة وكلاء رقميين تضاعف إنتاجية الفرد.">Nine years across sales, marketing and personal business. Now building digital-agent systems that multiply one person's output.</p>
-      <div class="hero-actions reveal">
-        <a class="btn btn-gold" href="index.html#contact"><span data-en="Contact Mohamed" data-ar="تواصل مع محمد">Contact Mohamed</span><span class="arr" aria-hidden="true">→</span></a>
-        <button class="btn btn-ghost" type="button" disabled title="CV coming soon"><span data-en="Download CV — soon" data-ar="تحميل الـCV — قريباً">Download CV — soon</span></button>
-      </div>
-      <div class="cv-stats">
-        <div class="counter reveal"><strong><span data-count="9">0</span></strong><small data-en="Years: sales, marketing, business" data-ar="سنين: مبيعات وتسويق وبيزنس">Years: sales, marketing, business</small></div>
-        <div class="counter reveal"><strong><span data-count="6">0</span></strong><small data-en="Sales pipelines mastered" data-ar="بايبلاين مبيعات متقنة">Sales pipelines mastered</small></div>
-        <div class="counter reveal"><strong>1</strong><small data-en="Digital-agents studio founded" data-ar="استوديو وكلاء رقميين أسسه">Digital-agents studio founded</small></div>
-      </div>
+<nav class="cvx-map" aria-label="Screens">
+  <a href="#cvx-s1" data-cvx-dot="1"><span>01</span></a><a href="#cvx-s2" data-cvx-dot="2"><span>02</span></a><a href="#cvx-s3" data-cvx-dot="3"><span>03</span></a><a href="#cvx-s4" data-cvx-dot="4"><span>04</span></a><a href="#cvx-s5" data-cvx-dot="5"><span>05</span></a><a href="#cvx-s6" data-cvx-dot="6"><span>06</span></a><a href="#cvx-s7" data-cvx-dot="7"><span>07</span></a>
+</nav>
+
+<!-- 1 · Mohamed as image -->
+<section class="cvx-screen cvx-s1" id="cvx-s1" data-cvx-screen="1">
+  <div class="cvx-cyl-stage" id="cvxCylStage">
+    <div class="cvx-cyl" id="cvxCyl">
+      <figure class="cvx-panel"><img src="assets/founder-mohamed.webp" alt="Mohamed Eliwa" style="object-position:50% 18%"></figure>
+      <figure class="cvx-panel"><img src="assets/optimo.webp" alt="Optimo" style="object-position:50% 22%"></figure>
+      <figure class="cvx-panel cvx-panel-logo"><img src="assets/meda-logo.png" alt="MEDA's"></figure>
+      <figure class="cvx-panel"><img src="assets/founder-mohamed.webp" alt="" style="object-position:50% 55%"></figure>
+      <figure class="cvx-panel"><img src="assets/optimo.webp" alt="" style="object-position:50% 60%"></figure>
+      <figure class="cvx-panel"><img src="assets/founder-mohamed.webp" alt="" style="object-position:50% 85%"></figure>
     </div>
   </div>
+  <h1 class="cvx-name"><span data-en="MOHAMED" data-ar="محمد">MOHAMED</span> <span class="cvx-name-gold" data-en="ELIWA" data-ar="عليوة">ELIWA</span></h1>
+  <p class="cvx-role" data-en="Sales Engineer · B2B Sales &amp; Business Development · Founder of MEDA's" data-ar="مهندس مبيعات · مبيعات B2B وتطوير أعمال · مؤسس MEDA's">Sales Engineer · B2B Sales &amp; Business Development · Founder of MEDA's</p>
+  <a class="cvx-down" href="#cvx-s2" aria-label="Next">↓</a>
 </section>
 
-<!-- ============ JOURNEY ============ -->
-<section class="section partition" id="journey">
-  <h2 class="h2 reveal"><span data-en="Engineer first." data-ar="مهندس أولاً.">Engineer first.</span><br><span class="ice" data-en="Builder always." data-ar="وبنّاء دايماً.">Builder always.</span></h2>
-  <div class="stations">
-    <button class="station reveal" type="button" data-drawer="engineering"><span class="st-num">01</span><h3 data-en="Mechanical Engineering" data-ar="الهندسة الميكانيكية">Mechanical Engineering</h3><p data-en="Systems thinking, from the ground up." data-ar="تفكير بالأنظمة، من الأساس.">Systems thinking, from the ground up.</p><span class="st-open" data-en="Open station →" data-ar="افتح المحطة ←">Open station →</span></button>
-    <button class="station reveal" type="button" data-drawer="sales"><span class="st-num">02</span><h3 data-en="Industrial B2B Sales" data-ar="المبيعات الصناعية B2B">Industrial B2B Sales</h3><p data-en="Pipelines, clients, follow-up discipline." data-ar="بايبلاين وعملاء وانضباط متابعة.">Pipelines, clients, follow-up discipline.</p><span class="st-open" data-en="Open station →" data-ar="افتح المحطة ←">Open station →</span></button>
-    <button class="station reveal" type="button" data-drawer="marketing"><span class="st-num">03</span><h3 data-en="Marketing &amp; Personal Business" data-ar="التسويق والبيزنس الشخصي">Marketing &amp; Personal Business</h3><p data-en="Offers and brands built from scratch." data-ar="عروض وبراندات اتبنت من الصفر.">Offers and brands built from scratch.</p><span class="st-open" data-en="Open station →" data-ar="افتح المحطة ←">Open station →</span></button>
-    <button class="station reveal" type="button" data-drawer="meda"><span class="st-num">04</span><h3 data-en="Founder — MEDA's" data-ar="مؤسس MEDA's">Founder — MEDA's</h3><p data-en="Directing a team of digital agents." data-ar="قيادة فريق وكلاء رقميين.">Directing a team of digital agents.</p><span class="st-open" data-en="Open station →" data-ar="افتح المحطة ←">Open station →</span></button>
-  </div>
-
-  <div class="slots">
-    <button class="slot reveal" type="button" data-drawer="slot"><span class="slot-logo">LOGO</span><h3 data-en="Company slot 01" data-ar="خانة شركة 01">Company slot 01</h3><p data-en="Role · period · achievements" data-ar="الدور · الفترة · الإنجازات">Role · period · achievements</p><span class="slot-tag" data-en="Awaiting data" data-ar="بانتظار البيانات">Awaiting data</span></button>
-    <button class="slot reveal" type="button" data-drawer="slot"><span class="slot-logo">LOGO</span><h3 data-en="Company slot 02" data-ar="خانة شركة 02">Company slot 02</h3><p data-en="Role · period · achievements" data-ar="الدور · الفترة · الإنجازات">Role · period · achievements</p><span class="slot-tag" data-en="Awaiting data" data-ar="بانتظار البيانات">Awaiting data</span></button>
-    <button class="slot reveal" type="button" data-drawer="slot"><span class="slot-logo">LOGO</span><h3 data-en="Company slot 03" data-ar="خانة شركة 03">Company slot 03</h3><p data-en="Role · period · achievements" data-ar="الدور · الفترة · الإنجازات">Role · period · achievements</p><span class="slot-tag" data-en="Awaiting data" data-ar="بانتظار البيانات">Awaiting data</span></button>
-  </div>
-</section>
-
-<!-- ============ PIPELINES ============ -->
-<section class="section partition" id="pipelines">
-  <h2 class="h2 reveal"><span data-en="Six ways" data-ar="ست طرق">Six ways</span><br><span class="outline" data-en="to open a market." data-ar="لفتح السوق.">to open a market.</span></h2>
-  <div class="pipelines">
-    <button class="pipe reveal" type="button" data-drawer="pipe1"><span class="service-num">01</span><h3 data-en="Strategic Partnerships" data-ar="شراكات استراتيجية">Strategic Partnerships</h3><p data-en="Growth through allies." data-ar="نمو عن طريق حلفاء.">Growth through allies.</p></button>
-    <button class="pipe reveal" type="button" data-drawer="pipe2"><span class="service-num">02</span><h3 data-en="Tenders &amp; Bids" data-ar="مناقصات وتندرات">Tenders &amp; Bids</h3><p data-en="Structured and winnable." data-ar="منظمة وقابلة للفوز.">Structured and winnable.</p></button>
-    <button class="pipe reveal" type="button" data-drawer="pipe3"><span class="service-num">03</span><h3 data-en="Direct B2B" data-ar="B2B مباشر">Direct B2B</h3><p data-en="Account by account." data-ar="حساب حساب.">Account by account.</p></button>
-    <button class="pipe reveal" type="button" data-drawer="pipe4"><span class="service-num">04</span><h3 data-en="Industrial Directories" data-ar="أدلة صناعية">Industrial Directories</h3><p data-en="Maps of the market." data-ar="خرائط السوق.">Maps of the market.</p></button>
-    <button class="pipe reveal" type="button" data-drawer="pipe5"><span class="service-num">05</span><h3 data-en="Exhibitions &amp; Events" data-ar="معارض وفعاليات">Exhibitions &amp; Events</h3><p data-en="Where the industry gathers." data-ar="حيث الصناعة بتتجمع.">Where the industry gathers.</p></button>
-    <button class="pipe reveal" type="button" data-drawer="pipe6"><span class="service-num">06</span><h3 data-en="Distributors &amp; Agents" data-ar="موزعين ووكلاء">Distributors &amp; Agents</h3><p data-en="Reach without headcount." data-ar="انتشار من غير فريق كبير.">Reach without headcount.</p></button>
+<!-- 2 · Mohamed as text -->
+<section class="cvx-screen cvx-s2" id="cvx-s2" data-cvx-screen="2">
+  <h2 class="cvx-big reveal" style="--d:0ms" data-en="Engineer first." data-ar="مهندس أولاً.">Engineer first.</h2>
+  <h2 class="cvx-big cvx-ice reveal" style="--d:25ms" data-en="Sales by pipeline," data-ar="مبيعات ببايبلاين،">Sales by pipeline,</h2>
+  <h2 class="cvx-big reveal" style="--d:50ms" data-en="not by luck." data-ar="مش بالحظ.">not by luck.</h2>
+  <h2 class="cvx-big cvx-gold reveal" style="--d:75ms" data-en="Now building MEDA's." data-ar="ودلوقتي بيبني MEDA's.">Now building MEDA's.</h2>
+  <div class="cvx-numbers reveal" style="--d:100ms">
+    <div><strong>9+</strong><span data-en="Years across retail, outdoor, real estate, solar" data-ar="سنين عبر الريتيل والإعلانات والعقارات والطاقة الشمسية">Years across retail, outdoor, real estate, solar</span></div>
+    <div><strong>420</strong><span data-en="Leads managed at Europa Solar" data-ar="عميل محتمل أداره في أوروبا سولار">Leads managed at Europa Solar</span></div>
+    <div><strong>EGP 400k</strong><span data-en="Largest contract in SR-Group history" data-ar="أكبر عقد في تاريخ SR-Group">Largest contract in SR-Group history</span></div>
   </div>
 </section>
 
-<!-- ============ NOW ============ -->
-<section class="section partition" id="now">
-  <h2 class="h2 reveal"><span data-en="MEDA's — agents" data-ar="MEDA's — وكلاء">MEDA's — agents</span><br><span class="gold" data-en="with a human in command." data-ar="بقيادة إنسان.">with a human in command.</span></h2>
-  <ul class="chips reveal">
-    <li>Optimo · <span data-en="Backbone" data-ar="العمود الفقري">Backbone</span></li>
-    <li>Deto · <span data-en="Architecture" data-ar="المعمارية">Architecture</span></li>
-    <li>Tony · <span data-en="Coordination" data-ar="التنسيق">Coordination</span></li>
-    <li>Fury · <span data-en="Operations" data-ar="العمليات">Operations</span></li>
-  </ul>
-  <div class="hero-actions reveal">
-    <a class="btn btn-gold" href="environment.html"><span data-en="See the work wall" data-ar="شوف حائط الشغل">See the work wall</span><span class="arr" aria-hidden="true">→</span></a>
-    <a class="btn btn-ghost" href="index.html#contact" data-en="Contact Mohamed" data-ar="تواصل مع محمد">Contact Mohamed</a>
+<!-- 3 · Companies: market territories -->
+<section class="cvx-screen" id="cvx-s3" data-cvx-screen="3">
+  <h2 class="cvx-title reveal"><span class="cvx-num">03</span><span data-en="Companies" data-ar="الشركات">Companies</span></h2>
+  <div class="cvx-territories">
+    <div class="cvx-zone cvx-z-solar reveal" style="--d:0ms">
+      <h3 data-en="Solar Energy" data-ar="طاقة شمسية">Solar Energy</h3>
+      <button class="cvx-node cvx-node-real" type="button" data-env="europa"><span class="cvx-node-dot"></span><span class="cvx-node-name">Europa Solar</span><span class="cvx-node-role" data-en="Sales Executive · 2025–2026" data-ar="تنفيذي مبيعات · 2025–2026">Sales Executive · 2025–2026</span></button>
+    </div>
+    <div class="cvx-zone cvx-z-outdoor reveal" style="--d:25ms">
+      <h3 data-en="Outdoor Advertising" data-ar="إعلانات خارجية">Outdoor Advertising</h3>
+      <button class="cvx-node cvx-node-real" type="button" data-env="srgroup"><span class="cvx-node-dot"></span><span class="cvx-node-name">SR-Group</span><span class="cvx-node-role" data-en="Sales Representative · 2020–2024" data-ar="مندوب مبيعات · 2020–2024">Sales Representative · 2020–2024</span></button>
+    </div>
+    <div class="cvx-zone cvx-z-realestate reveal" style="--d:50ms">
+      <h3 data-en="Real Estate" data-ar="عقارات">Real Estate</h3>
+      <button class="cvx-node cvx-node-real" type="button" data-env="makkawy"><span class="cvx-node-dot"></span><span class="cvx-node-name">Makkawy</span><span class="cvx-node-role" data-en="Sales Agent · 2024–2025" data-ar="وكيل مبيعات · 2024–2025">Sales Agent · 2024–2025</span></button>
+    </div>
+    <div class="cvx-zone cvx-z-retail reveal" style="--d:75ms">
+      <h3 data-en="Retail" data-ar="ريتيل">Retail</h3>
+      <button class="cvx-node cvx-node-real" type="button" data-env="agayeb"><span class="cvx-node-dot"></span><span class="cvx-node-name">Agayeb Sports Wear</span><span class="cvx-node-role" data-en="Retail Sales · 2018–2020" data-ar="مبيعات ريتيل · 2018–2020">Retail Sales · 2018–2020</span></button>
+    </div>
+    <div class="cvx-zone cvx-z-digital reveal" style="--d:100ms">
+      <h3 data-en="Digital Marketing" data-ar="تسويق رقمي">Digital Marketing</h3>
+      <button class="cvx-node cvx-node-real" type="button" data-env="meda"><span class="cvx-node-dot"></span><span class="cvx-node-name">MEDA's</span><span class="cvx-node-role" data-en="Founder" data-ar="المؤسس">Founder</span></button>
+    </div>
+    <div class="cvx-zone cvx-z-leadgen reveal" style="--d:125ms">
+      <h3 data-en="Lead Generation &amp; CRM" data-ar="Lead Generation و CRM">Lead Generation &amp; CRM</h3>
+      <button class="cvx-node cvx-node-real" type="button" data-env="se"><span class="cvx-node-dot"></span><span class="cvx-node-name">SE Digital Agency</span><span class="cvx-node-role" data-en="Sales Team Leader · 2026–Present" data-ar="قائد فريق مبيعات · 2026–حالياً">Sales Team Leader · 2026–Present</span></button>
+    </div>
   </div>
 </section>
 
+<!-- 4 · Projects -->
+<section class="cvx-screen" id="cvx-s4" data-cvx-screen="4">
+  <h2 class="cvx-title reveal"><span class="cvx-num">04</span><span data-en="Projects" data-ar="المشاريع">Projects</span></h2>
+  <div class="cvx-shelf">
+    <button class="cvx-strip cvx-strip-real reveal" style="--d:0ms" type="button" data-env="project-crm"><span class="cvx-strip-name" data-en="CRM &amp; AI Proposal Tools" data-ar="أدوات CRM ومقترحات بالذكاء الاصطناعي">CRM &amp; AI Proposal Tools</span><span data-en="Sheets + Apps Script + Cloudflare" data-ar="Sheets + Apps Script + Cloudflare">Sheets + Apps Script + Cloudflare</span><span class="cvx-strip-arrow">→</span></button>
+    <button class="cvx-strip cvx-strip-real reveal" style="--d:25ms" type="button" data-env="project-shibinbook"><span class="cvx-strip-name">ShibinBook</span><span data-en="Local business directory · 150+ listings · 2021–2022" data-ar="دليل أعمال محلي · +150 نشاط · 2021–2022">Local business directory · 150+ listings · 2021–2022</span><span class="cvx-strip-arrow">→</span></button>
+    <button class="cvx-strip cvx-strip-real reveal" style="--d:50ms" type="button" data-env="project-meda"><span class="cvx-strip-name">MEDA's</span><span data-en="Digital agents, directed by a human" data-ar="وكلاء رقميون، بقيادة إنسان">Digital agents, directed by a human</span><span class="cvx-strip-arrow">→</span></button>
+  </div>
+</section>
+
+<!-- 5 · Courses -->
+<section class="cvx-screen" id="cvx-s5" data-cvx-screen="5">
+  <h2 class="cvx-title reveal"><span class="cvx-num">05</span><span data-en="Courses" data-ar="الكورسات">Courses</span></h2>
+  <div class="cvx-courses">
+    <button class="cvx-course reveal" style="--d:0ms" type="button" data-env="course-sales"><span class="cvx-course-year">2025–26</span><span data-en="Strategic Sales Management Specialization — FIA, Coursera (in progress)" data-ar="تخصص إدارة المبيعات الاستراتيجية — FIA، Coursera (قيد الدراسة)">Strategic Sales Management Specialization — FIA, Coursera (in progress)</span></button>
+    <button class="cvx-course reveal" style="--d:25ms" type="button" data-env="course-ibnsouq"><span class="cvx-course-year">Udemy</span><span data-en="Ibn Souq 24h Business — business planning &amp; project development" data-ar="ابن سوق 24 ساعة بيزنس — تخطيط أعمال وتطوير مشاريع">Ibn Souq 24h Business — business planning &amp; project development</span></button>
+    <button class="cvx-course reveal" style="--d:50ms" type="button" data-env="course-ai"><span class="cvx-course-year">Udemy</span><span data-en="AI Automation Kickstart — workflow mapping &amp; design" data-ar="AI Automation Kickstart — رسم وتصميم سير العمل">AI Automation Kickstart — workflow mapping &amp; design</span></button>
+    <div class="cvx-edu reveal" style="--d:75ms"><strong data-en="B.Eng Production &amp; Mechanical Design Engineering" data-ar="بكالوريوس هندسة الإنتاج والتصميم الميكانيكي">B.Eng Production &amp; Mechanical Design Engineering</strong><span data-en="Faculty of Engineering, Menoufia University · 2018–2026 — full-time commercial work alongside coursework" data-ar="كلية الهندسة، جامعة المنوفية · 2018–2026 — شغل تجاري بدوام كامل جنب الدراسة">Faculty of Engineering, Menoufia University · 2018–2026 — full-time commercial work alongside coursework</span></div>
+  </div>
+</section>
+
+<!-- 6 · Skills: constellation -->
+<section class="cvx-screen" id="cvx-s6" data-cvx-screen="6">
+  <h2 class="cvx-title reveal"><span class="cvx-num">06</span><span data-en="Skills" data-ar="المهارات">Skills</span></h2>
+  <div class="cvx-field reveal" id="cvxField">
+    <svg class="cvx-field-lines" id="cvxFieldLines" aria-hidden="true"></svg>
+    <button class="cvx-skill" type="button" data-skill="pipeline" data-x="17" data-y="16"><span class="cvx-skill-dot"></span><span data-en="B2B Pipeline &amp; Qualification" data-ar="بايبلاين B2B وتأهيل عملاء">B2B Pipeline &amp; Qualification</span></button>
+    <button class="cvx-skill" type="button" data-skill="cold" data-x="50" data-y="10"><span class="cvx-skill-dot"></span><span data-en="Cold Outreach &amp; Prospecting" data-ar="تواصل بارد وتنقيب">Cold Outreach &amp; Prospecting</span></button>
+    <button class="cvx-skill" type="button" data-skill="closing" data-x="83" data-y="16"><span class="cvx-skill-dot"></span><span data-en="Negotiation &amp; Closing" data-ar="تفاوض وإغلاق">Negotiation &amp; Closing</span></button>
+    <button class="cvx-skill" type="button" data-skill="retention" data-x="20" data-y="42"><span class="cvx-skill-dot"></span><span data-en="Retention &amp; Upselling" data-ar="احتفاظ بالعملاء وبيع إضافي">Retention &amp; Upselling</span></button>
+    <button class="cvx-skill" type="button" data-skill="crm" data-x="52" data-y="38"><span class="cvx-skill-dot"></span><span data-en="CRM Design &amp; Automation" data-ar="تصميم CRM وأتمتة">CRM Design &amp; Automation</span></button>
+    <button class="cvx-skill" type="button" data-skill="ai" data-x="83" data-y="46"><span class="cvx-skill-dot"></span><span data-en="AI / LLM Tools" data-ar="أدوات ذكاء اصطناعي">AI / LLM Tools</span></button>
+    <button class="cvx-skill" type="button" data-skill="market" data-x="17" data-y="70"><span class="cvx-skill-dot"></span><span data-en="Market Analysis &amp; Positioning" data-ar="تحليل سوق وتموضع">Market Analysis &amp; Positioning</span></button>
+    <button class="cvx-skill" type="button" data-skill="campaign" data-x="44" data-y="66"><span class="cvx-skill-dot"></span><span data-en="Campaign Strategy" data-ar="استراتيجية حملات">Campaign Strategy</span></button>
+    <button class="cvx-skill" type="button" data-skill="proposal" data-x="70" data-y="70"><span class="cvx-skill-dot"></span><span data-en="Presentation &amp; Proposal" data-ar="عروض ومقترحات">Presentation &amp; Proposal</span></button>
+    <button class="cvx-skill" type="button" data-skill="relationships" data-x="83" data-y="85"><span class="cvx-skill-dot"></span><span data-en="Relationship Building" data-ar="بناء علاقات">Relationship Building</span></button>
+    <div class="cvx-proof" id="cvxProof" hidden>
+      <button class="cvx-proof-back" type="button" id="cvxProofBack"><span data-en="← All skills" data-ar="كل المهارات ←">← All skills</span></button>
+      <p class="cvx-proof-q"><span id="cvxProofText" data-en="Proof — which project or result shows this skill? Question for Mohamed" data-ar="الدليل — أنهي مشروع أو نتيجة بتثبت المهارة دي؟ سؤال لمحمد">Proof — which project or result shows this skill? Question for Mohamed</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · Contact -->
+<section class="cvx-screen cvx-s7" id="cvx-s7" data-cvx-screen="7">
+  <h2 class="cvx-big reveal" data-en="Talk to Mohamed." data-ar="كلم محمد.">Talk to Mohamed.</h2>
+  <div class="cvx-close-actions reveal" style="--d:25ms">
+    <a class="btn btn-gold" href="index.html#contact"><span data-en="Contact Mohamed" data-ar="تواصل مع محمد">Contact Mohamed</span><span class="arr" aria-hidden="true">→</span></a>
+    <a class="btn btn-ghost" href="environment.html"><span data-en="See the work wall" data-ar="شوف حائط الشغل">See the work wall</span><span class="arr" aria-hidden="true">→</span></a>
+  </div>
+  <div class="cvx-contact-lines reveal" style="--d:50ms">
+    <a href="mailto:mhmdeliwa99@gmail.com">mhmdeliwa99@gmail.com</a>
+    <a href="tel:+201555543246" dir="ltr">+20 155 554 3246</a>
+    <a href="https://www.linkedin.com/in/mhmd-eiwa-b3372732a" target="_blank" rel="noopener">LinkedIn</a>
+    <span data-en="Shibin El-Kom, Menoufia, Egypt" data-ar="شبين الكوم، المنوفية، مصر">Shibin El-Kom, Menoufia, Egypt</span>
+  </div>
+  <a class="btn btn-ghost reveal" style="--d:75ms;margin-top:1.6rem" href="assets/Mahamed_Eliwa_Sales_Engineer.pdf" download><span data-en="Download CV (PDF)" data-ar="تحميل الـCV (PDF)">Download CV (PDF)</span></a>
+</section>
+
+</main>
 </main>
 
 <footer class="footer">
