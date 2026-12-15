@@ -482,3 +482,79 @@ body.cvx .nav .toggles{margin-inline-start:auto}
 .cvx-soc:hover{border-color:var(--gold);color:var(--gold-text);transform:translateY(-2px)}
 .cvx-download{min-height:54px;display:inline-flex;align-items:center;padding:.8rem 1.9rem;border-radius:999px;background:var(--gold);color:#152441;font-weight:900;font-size:1rem;box-shadow:0 12px 30px rgba(227,185,89,.28);transition:.25s}
 .cvx-download:hover{background:var(--gold-2);transform:translateY(-2px)}
+
+/* ===== CV page 1 — Mock B split, Mohamed edits (scoped .cvx-s1) ===== */
+body.cvx{--nav-h:104px}
+body.cvx .cvx-brand img{width:80px;height:80px}
+.cvx-s1{padding-top:calc(var(--nav-h) + .8rem);padding-bottom:1.6rem;justify-content:center}
+.cvx-s1 .cvx-hero-inner{grid-template-columns:1.02fr .98fr;gap:clamp(1.6rem,4vw,4.5rem);align-items:stretch;min-height:min(760px,calc(100svh - var(--nav-h) - 7.5rem))}
+.cvx-s1 .cvx-hero-text{display:flex;flex-direction:column;min-height:0}
+.cvx-s1 .cvx-name{text-transform:none;font-size:clamp(3.1rem,6.8vw,5.7rem);line-height:1.04;color:var(--text)}
+html[lang="ar"] .cvx-s1 .cvx-name{font-size:clamp(3rem,6.4vw,5.3rem);line-height:1.22}
+.cvx-s1 .cvx-eng{display:block;font-size:.4em;font-weight:900;letter-spacing:.16em;color:var(--ice-text);margin-bottom:.35em}
+html[lang="ar"] .cvx-s1 .cvx-eng{letter-spacing:0}
+.cvx-s1 .cvx-role{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;margin:0;padding-block:.6rem}
+.cvx-s1 .cvx-role-line{font-size:clamp(1.35rem,2.7vw,2.05rem);font-weight:800;line-height:1.25;color:var(--gold-text);letter-spacing:0}
+html[lang="ar"] .cvx-s1 .cvx-role-line{line-height:1.4}
+.cvx-s1 .cvx-phone{display:inline-flex;align-items:center;gap:.65rem;align-self:flex-start;margin:0 0 1.15rem;font-size:clamp(1.55rem,3vw,2.1rem);border-bottom:0;padding-bottom:0}
+.cvx-s1 .cvx-phone span{border-bottom:3px solid var(--gold);padding-bottom:.1em}
+.cvx-phone-ic{width:30px;height:30px;color:var(--gold-text);flex:none}
+.cvx-s1 .cvx-socials{margin:0 0 1rem;gap:1rem}
+.cvx-s1 .cvx-soc{width:62px;height:62px}
+.cvx-s1 .cvx-soc svg{width:28px;height:28px}
+.cvx-s1 .cvx-download{align-self:flex-start;width:min(330px,100%);min-height:58px;justify-content:center;font-size:1.06rem;padding:.85rem 2rem}
+.cvx-s1 .cvx-hero-visual{display:flex;flex-direction:column;width:min(440px,100%);justify-self:center;min-height:0}
+.cvx-s1 .cvx-arch{flex:1;min-height:0;aspect-ratio:auto;background:linear-gradient(180deg,#f2f5f8,#dde6ef)}
+html[data-theme="light"] .cvx-s1 .cvx-arch{background:linear-gradient(180deg,#ffffff,#e9eef4)}
+.cvx-s1 .cvx-arch-img{object-fit:contain;object-position:center;padding:3.5% 4%;box-sizing:border-box;opacity:0;transform:none;clip-path:inset(100% 0 0 0);transition:opacity .6s ease,clip-path .65s cubic-bezier(.22,1,.36,1)}
+.cvx-s1 .cvx-arch-img.is-on{opacity:1;clip-path:inset(0 0 0 0)}
+.cvx-s1 .cvx-arch-shade{display:none}
+.cvx-s1 .cvx-down{margin-top:1.4rem}
+/* entrance sequence */
+@keyframes cvxIn{0%{opacity:0;transform:translateY(28px) scale(.96)}60%{opacity:1;transform:translateY(-5px) scale(1.015)}100%{opacity:1;transform:none}}
+@keyframes cvxEngIn{0%{opacity:0;letter-spacing:.55em;transform:translateY(14px) scale(.94)}60%{opacity:1;transform:translateY(-3px) scale(1.02)}100%{opacity:1;letter-spacing:.16em;transform:none}}
+@keyframes cvxArchIn{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+.cvx-s1 .cvx-in{animation:cvxIn .48s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i,0)*120ms)}
+.cvx-s1 .cvx-eng{animation-duration:.55s}
+html[lang="ar"] .cvx-s1 .cvx-eng{animation-name:cvxIn}
+.cvx-s1 .cvx-arch{animation:cvxArchIn .9s cubic-bezier(.22,1,.36,1) .15s both}
+.cvx-s1 .cvx-arch-dots{animation:cvxIn .48s cubic-bezier(.22,1,.36,1) .95s both}
+@media(max-width:900px){
+  .cvx-s1{justify-content:center}
+  .cvx-s1 .cvx-hero-inner{display:grid;grid-template-columns:1.04fr .96fr;gap:1.5rem;min-height:min(700px,calc(100svh - var(--nav-h) - 6.5rem))}
+  .cvx-s1 .cvx-hero-text{display:flex}
+  .cvx-s1 .cvx-name{font-size:clamp(2.55rem,7.2vw,3.6rem)}
+  html[lang="ar"] .cvx-s1 .cvx-name{font-size:clamp(2.5rem,7vw,3.4rem)}
+  .cvx-s1 .cvx-role-line{font-size:clamp(1.18rem,3.4vw,1.55rem)}
+  html[lang="ar"] .cvx-s1 .cvx-role-line{font-size:clamp(1.15rem,3.3vw,1.5rem)}
+  .cvx-s1 .cvx-phone{font-size:clamp(1.3rem,4vw,1.7rem)}
+  .cvx-s1 .cvx-hero-visual{width:100%;align-self:stretch;margin:0}
+  .cvx-s1 .cvx-arch{aspect-ratio:auto}
+}
+@media(max-width:560px){
+  body.cvx{--nav-h:88px}
+  body.cvx .cvx-brand img{width:64px;height:64px}
+  .cvx-s1 .cvx-hero-inner{display:flex;flex-direction:column;gap:1.4rem;min-height:0}
+  .cvx-s1 .cvx-role{flex:none;gap:.55rem;padding-block:1rem}
+  .cvx-s1 .cvx-hero-visual{width:min(330px,88vw);align-self:center;order:-1}
+  .cvx-s1 .cvx-arch{flex:none;aspect-ratio:4/4.6}
+  .cvx-s1 .cvx-name{font-size:2.9rem}
+  .cvx-s1 .cvx-soc{width:58px;height:58px}
+}
+@media(prefers-reduced-motion:reduce){
+  .cvx-s1 .cvx-in,.cvx-s1 .cvx-arch,.cvx-s1 .cvx-arch-dots{animation:none}
+  .cvx-s1 .cvx-arch-img{transition:none;clip-path:none}
+}
+/* page1 fixes: order reset + arch sizing */
+.cvx-s1 .cvx-hero-text>*{order:0}
+.cvx-s1 .cvx-hero-visual{justify-content:center}
+.cvx-s1 .cvx-arch{flex:none;height:min(660px,calc(100svh - var(--nav-h) - 10.5rem));min-height:480px}
+.cvx-s1 .cvx-arch-img{transition:opacity .6s ease,clip-path .65s cubic-bezier(.22,1,.36,1),transform .65s ease}
+.cvx-s1 .cvx-arch-img:nth-child(1).is-on{transform:scale(1.34) translateY(-2%)}
+.cvx-s1 .cvx-arch-img:nth-child(2).is-on,.cvx-s1 .cvx-arch-img:nth-child(3).is-on{transform:scale(1.06)}
+@media(max-width:560px){.cvx-s1 .cvx-arch{height:auto;min-height:0}}
+.cvx-s1 .cvx-arch{background:linear-gradient(180deg,#ffffff 55%,#e7edf3)}
+.cvx-s1 .cvx-arch-img{padding:0}
+.cvx-s1 .cvx-arch-img:nth-child(1).is-on{transform:scale(1.42) translateY(3%)}
+@media(max-width:900px){.cvx-s1 .cvx-arch{height:min(600px,calc(100svh - var(--nav-h) - 10.5rem))}}
+@media(max-width:560px){.cvx-s1 .cvx-hero-visual{width:min(300px,84vw)}.cvx-s1 .cvx-arch{height:auto;aspect-ratio:4/4.15}}
